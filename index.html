@@ -1,0 +1,3574 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>临界文化传播有限公司 · 内部 OA 与怪谈档案终端 (2027)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #f6f1e7;
+      --bg-paper: #fdfaf3;
+      --bg-paper-alt: #efe6d5;
+      --bg-kraft: #d7bd94;
+      --bg-kraft-deep: #c9ae83;
+      --text-main: #2a221a;
+      --text-muted: #6c5d4e;
+      --accent: #8b5a2f;
+      --accent-soft: rgba(139, 90, 47, 0.11);
+      --vermilion: #a82e25;
+      --line: rgba(42, 34, 26, 0.22);
+      --line-strong: rgba(42, 34, 26, 0.44);
+      --shadow-paper: 0 6px 20px rgba(42, 34, 26, 0.06);
+    }
+
+    body.rift-mode {
+      --bg-base: #120d0e;
+      --bg-paper: #1a1315;
+      --bg-paper-alt: #24191c;
+      --bg-kraft: #2d1e1c;
+      --bg-kraft-deep: #211514;
+      --text-main: #f0e4e1;
+      --text-muted: #b49994;
+      --accent: #c84b44;
+      --accent-soft: rgba(200, 75, 68, 0.16);
+      --vermilion: #e65f55;
+      --line: rgba(230, 95, 85, 0.28);
+      --line-strong: rgba(230, 95, 85, 0.52);
+      --shadow-paper: 0 12px 32px rgba(0, 0, 0, 0.65);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-base);
+      background-image: radial-gradient(rgba(42, 34, 26, 0.05) 0.75px, transparent 0.75px);
+      background-size: 16px 16px;
+      color: var(--text-main);
+      transition: background-color 0.28s ease, color 0.28s ease;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    body.rift-mode {
+      background-image:
+        radial-gradient(rgba(230, 95, 85, 0.12) 0.75px, transparent 0.75px),
+        radial-gradient(circle at 50% 0%, rgba(140, 20, 26, 0.26), transparent 65%);
+    }
+
+    .font-serif-sc { font-family: "Noto Serif SC", serif; }
+    .font-mono-code { font-family: "JetBrains Mono", monospace; }
+
+    /* ACMA 双斜纹交叉警戒线 + 短促红闪过场 */
+    #cordon-transition {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(16, 10, 12, 0.78);
+      opacity: 0;
+      overflow: hidden;
+      transition: opacity 0.14s ease;
+    }
+    #cordon-transition.active {
+      opacity: 1;
+      animation: acmaRedFlash 0.68s ease;
+    }
+    @keyframes acmaRedFlash {
+      0% { background: rgba(168, 46, 37, 0.65); transform: translateX(-4px); }
+      25% { background: rgba(20, 10, 12, 0.92); transform: translateX(4px); }
+      52% { background: rgba(168, 46, 37, 0.36); transform: translateX(-2px); }
+      100% { background: rgba(16, 12, 13, 0.7); transform: translateX(0); }
+    }
+    .cordon-strip {
+      position: absolute;
+      width: 175%;
+      padding: 8px 0;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-align: center;
+      color: #201912;
+      background: repeating-linear-gradient(-45deg, #e0b748, #e0b748 13px, #201912 13px, #201912 26px);
+      border-top: 1px solid rgba(230, 95, 85, 0.85);
+      border-bottom: 1px solid rgba(230, 95, 85, 0.85);
+      transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+    .cordon-strip.a { transform: rotate(9deg) translateX(-115%); }
+    .cordon-strip.b { transform: rotate(-9deg) translateX(115%); }
+    #cordon-transition.active .cordon-strip.a { transform: rotate(9deg) translateX(0); }
+    #cordon-transition.active .cordon-strip.b { transform: rotate(-9deg) translateX(0); }
+
+    .acma-seal-box {
+      position: relative;
+      z-index: 4;
+      border: 1px solid rgba(230, 95, 85, 0.92);
+      background: rgba(18, 12, 13, 0.96);
+      color: #f5d8d5;
+      padding: 10px 20px;
+      border-radius: 6px;
+      text-align: center;
+      letter-spacing: 0.18em;
+      box-shadow: 0 0 28px rgba(168, 46, 37, 0.65);
+    }
+
+    /* 1px 细线公文纸 & 多层牛皮纸组件 */
+    .paper-sheet {
+      background-color: var(--bg-paper);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-paper);
+      border-radius: 8px;
+    }
+    .paper-inset {
+      background-color: var(--bg-paper-alt);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+    }
+    .kraft-card {
+      background:
+        repeating-linear-gradient(90deg, rgba(42, 34, 26, 0.025) 0px, rgba(42, 34, 26, 0.025) 1px, transparent 1px, transparent 6px),
+        var(--bg-kraft);
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      position: relative;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .kraft-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+    .kraft-dossier {
+      background:
+        repeating-linear-gradient(90deg, rgba(42, 34, 26, 0.025) 0px, rgba(42, 34, 26, 0.025) 1px, transparent 1px, transparent 6px),
+        var(--bg-kraft);
+      border: 1px solid var(--line-strong);
+      box-shadow: 0 20px 48px rgba(16, 12, 10, 0.34);
+      border-radius: 10px;
+      position: relative;
+    }
+    .kraft-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      font-size: 11px;
+      background: var(--bg-kraft-deep);
+      border: 1px solid var(--line-strong);
+      border-bottom: none;
+      border-radius: 6px 6px 0 0;
+    }
+    .sticky-note {
+      background: #f5e7a4;
+      color: #352b1f;
+      border: 1px solid rgba(53, 43, 31, 0.28);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    body.rift-mode .sticky-note {
+      background: #361717;
+      color: #f2d5d2;
+      border-color: rgba(230, 95, 85, 0.38);
+    }
+
+    .stamp-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 500;
+      border: 1px solid rgba(168, 46, 37, 0.45);
+      color: var(--vermilion);
+      background: rgba(168, 46, 37, 0.08);
+    }
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      border: 1px solid var(--line);
+      background: var(--bg-paper-alt);
+      color: var(--text-muted);
+    }
+
+    .btn-fine {
+      background: var(--bg-paper);
+      color: var(--text-main);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+    .btn-fine:hover:not(:disabled) { background: var(--bg-paper-alt); border-color: var(--line-strong); }
+    .btn-fine.active { background: var(--text-main); color: var(--bg-paper); border-color: var(--text-main); }
+    .btn-fine:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fdfaf3;
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .btn-accent:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    input, textarea, select {
+      width: 100%;
+      background: var(--bg-paper);
+      color: var(--text-main);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 12.5px;
+      outline: none;
+    }
+    input:focus, textarea:focus, select:focus { border-color: var(--accent); }
+
+    /* 2027 制式双面电子工牌 3D 翻卡 */
+    .id-checker-strip {
+      background-image:
+        linear-gradient(45deg, rgba(42, 34, 26, 0.78) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(42, 34, 26, 0.78) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(42, 34, 26, 0.78) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(42, 34, 26, 0.78) 75%);
+      background-size: 8px 8px;
+      background-position: 0 0, 0 4px, 4px -4px, -4px 0;
+    }
+    body.rift-mode .id-checker-strip {
+      background-image:
+        linear-gradient(45deg, rgba(230, 95, 85, 0.78) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(230, 95, 85, 0.78) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(230, 95, 85, 0.78) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(230, 95, 85, 0.78) 75%);
+    }
+    .pass-flip-scene { perspective: 1200px; }
+    .pass-flip-card {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .pass-flip-card.is-flipped { transform: rotateY(180deg); }
+    .pass-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--bg-paper);
+    }
+    .pass-face-back {
+      position: absolute;
+      inset: 0;
+      transform: rotateY(180deg);
+      background-color: var(--bg-paper-alt);
+    }
+
+    /* 实训轨道与排雷 */
+    .rhythm-track {
+      position: relative;
+      height: 50px;
+      border-radius: 6px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg-paper);
+      overflow: hidden;
+    }
+    .rhythm-zone {
+      position: absolute;
+      top: 0; bottom: 0; left: 40%; width: 20%;
+      background: rgba(168, 46, 37, 0.16);
+      border-left: 1px dashed var(--vermilion);
+      border-right: 1px dashed var(--vermilion);
+    }
+    .rhythm-cursor {
+      position: absolute;
+      top: 4px; bottom: 4px; width: 8px;
+      border-radius: 4px;
+      background: var(--accent);
+      left: 0%;
+    }
+    .mine-chip {
+      border: 1px solid var(--line);
+      background: var(--bg-paper);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .mine-chip.selected { border-color: var(--accent); background: var(--accent-soft); }
+
+    /* 弹窗与悬浮球 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(18, 14, 12, 0.56);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    #dm-fab-btn {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 55;
+      width: 52px;
+      height: 52px;
+      border-radius: 999px;
+      background: var(--bg-paper);
+      color: var(--text-main);
+      border: 1px solid var(--line-strong);
+      box-shadow: 0 8px 22px rgba(20, 15, 12, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .unread-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--vermilion);
+      color: #fdfaf3;
+      font-size: 10px;
+      font-weight: 600;
+    }
+    .wa-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 7px;
+      background: var(--bg-paper-alt);
+      border: 1px solid var(--line);
+      cursor: pointer;
+    }
+    .wa-row:hover { border-color: var(--line-strong); background: var(--bg-paper); }
+
+    .typing-dots span {
+      display: inline-block;
+      width: 4px;
+      height: 4px;
+      margin: 0 1.5px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      animation: typingBounce 1.1s infinite ease-in-out;
+    }
+    .typing-dots span:nth-child(2) { animation-delay: 0.16s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.32s; }
+    @keyframes typingBounce {
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
+      40% { transform: translateY(-3px); opacity: 1; }
+    }
+
+    #toast-box {
+      position: fixed;
+      bottom: 82px;
+      left: 50%;
+      transform: translate(-50%, 14px);
+      z-index: 85;
+      background: var(--text-main);
+      color: var(--bg-paper);
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      max-width: 90vw;
+      text-align: center;
+    }
+    #toast-box.show { opacity: 1; transform: translate(-50%, 0); }
+  </style>
+</head>
+<body>
+  <!-- ACMA 双斜纹交叉警戒线 + 红闪过场 -->
+  <div id="cordon-transition">
+    <div class="cordon-strip a">ACMA // 异常认知管理局 · 表里通道切换警戒</div>
+    <div class="acma-seal-box font-mono-code">
+      <div class="flex items-center justify-center gap-2 text-xs font-bold">
+        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8">
+          <polygon points="12 2 22 20 2 20" />
+          <line x1="12" y1="9" x2="12" y2="14" />
+          <circle cx="12" cy="17.5" r="0.8" fill="currentColor" />
+        </svg>
+        <span>ACMA // 2027 SIGNAL SHIFT</span>
+      </div>
+      <div class="text-[10px] opacity-85 mt-1" id="cordon-subtext">正在校验认知边界权限…</div>
+    </div>
+    <div class="cordon-strip b">LIMINAL PRESS // 临界文化传播有限公司 · 双态隔离校验</div>
+  </div>
+
+  <div id="toast-box"></div>
+
+  <div class="max-w-6xl mx-auto px-3 sm:px-6 pt-3.5 pb-24">
+    <!-- 公文抬头栏 -->
+    <header class="paper-sheet p-3.5 sm:p-4 mb-2.5">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5 mb-1">
+            <span class="stamp-chip" id="header-mode-stamp">常规办公模式 · 行政台账</span>
+            <span class="meta-chip font-mono-code">LIMINAL-OA // 2027</span>
+            <span class="stamp-chip font-mono-code font-bold">V7.0 ZERO-ECHO BUILD</span>
+          </div>
+          <h1 class="font-serif-sc text-lg sm:text-xl font-bold tracking-tight">
+            临界文化传播有限公司 · 内部 OA 与档案终端
+          </h1>
+          <p class="text-xs mt-0.5" id="header-subtitle" style="color:var(--text-muted);">
+            再就业巷办事处 · 常规员工名录、双态可编辑性格口癖、2027 电子工牌与茶水间通讯
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <div class="paper-inset px-2.5 py-1.5 text-xs flex items-center gap-2">
+            <span>🪙 <span id="stat-coin-label">绩效分</span> <strong id="stat-coins" class="font-mono-code" style="color:var(--accent);">180</strong></span>
+            <span class="opacity-30">|</span>
+            <span>👁️ <span id="stat-cog-label">口碑值</span> <strong id="stat-cognition" class="font-mono-code" style="color:var(--vermilion);">420</strong></span>
+          </div>
+          <button type="button" id="proactive-global-btn" class="btn-fine active" onclick="toggleProactiveChat()">🔔 主动聊天：开</button>
+          <button type="button" class="btn-fine" onclick="openBadgeModal()">🪪 2027 工牌</button>
+          <button type="button" class="btn-accent" id="world-toggle-btn" onclick="toggleWorldMode()">🌓 切至夹缝终端模式</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 手机窄屏一眼可见的 V7.0 真 AI 大脑与状态通栏 -->
+    <div class="paper-sheet p-2.5 mb-3 flex items-center justify-between gap-2" style="border-color:var(--line-strong); background:var(--bg-paper-alt);">
+      <div class="flex items-center gap-1.5 min-w-0">
+        <span id="header-ai-badge" class="text-xs font-semibold truncate">🟢 本地活人语义引擎(零复读)</span>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" class="btn-accent text-xs py-1.5 px-3 font-semibold" onclick="openAiConfigModal()">⚙️ 接真AI大脑 / 填Key</button>
+      </div>
+    </div>
+
+    <!-- 5 大业务导航 -->
+    <nav class="flex flex-wrap gap-1.5 mb-3.5">
+      <button type="button" class="btn-fine active" data-tab="roster" onclick="switchTab('roster')">01 员工花名册</button>
+      <button type="button" class="btn-fine" data-tab="training" onclick="switchTab('training')">02 实训中心 (33关)</button>
+      <button type="button" class="btn-fine" data-tab="comm" onclick="switchTab('comm')">03 私信与客服工单</button>
+      <button type="button" class="btn-fine" data-tab="forum" onclick="switchTab('forum')">04 匿名茶水间</button>
+      <button type="button" class="btn-fine" data-tab="exchange" onclick="switchTab('exchange')">05 占卜与兑换</button>
+    </nav>
+
+    <!-- 01 员工花名册 -->
+    <section id="tab-roster" class="space-y-3.5">
+      <div class="paper-sheet p-3.5 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" class="btn-fine active text-xs" data-dept="ALL" onclick="filterDept('ALL')">全部 (<span id="emp-count-all">11</span>)</button>
+            <button type="button" class="btn-fine text-xs" data-dept="外勤惊吓部" onclick="filterDept('外勤惊吓部')">外勤配送/惊吓部</button>
+            <button type="button" class="btn-fine text-xs" data-dept="魔药与占卜营业部" onclick="filterDept('魔药与占卜营业部')">香薰占卜营业部</button>
+            <button type="button" class="btn-fine text-xs" data-dept="典当与财务结算部" onclick="filterDept('典当与财务结算部')">典当与财务结算部</button>
+            <button type="button" class="btn-fine text-xs" data-dept="线上传播与客服部" onclick="filterDept('线上传播与客服部')">线上传播与客服部</button>
+            <button type="button" class="btn-fine text-xs" data-dept="合规与风纪部" onclick="filterDept('合规与风纪部')">合规与法务部</button>
+            <button type="button" class="btn-fine text-xs" data-dept="后勤与通勤保障部" onclick="filterDept('后勤与通勤保障部')">后勤与通勤保障部</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" class="btn-fine text-xs" onclick="triggerImportJson()">📥 导入 JSON</button>
+            <button type="button" class="btn-fine text-xs" onclick="exportBackupJson()">💾 导出 JSON</button>
+            <button type="button" class="btn-accent text-xs" onclick="openAddEmpModal()">➕ 新增员工</button>
+            <input type="file" id="json-import-input" accept=".json" class="hidden" onchange="handleImportJson(event)" />
+          </div>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2 items-stretch sm:items-center">
+          <div class="relative flex-1 flex items-center gap-1.5">
+            <input id="roster-search" placeholder="检索员工姓名、工号、岗位或性格口癖…" oninput="renderRosterGrid(); toggleRosterSearchClear();" />
+            <button type="button" id="roster-search-clear" class="btn-fine text-xs py-1.5 px-2.5 hidden shrink-0" onclick="clearRosterSearch()" title="清空检索">✕</button>
+          </div>
+          <div class="text-[11px] shrink-0 px-2.5 py-1.5 paper-inset" id="roster-mode-tip" style="color:var(--text-muted);">
+            常规办公模式：仅算盘、阿努比斯固定默认灰头像；点开卡片可分开修改表/里「性格 / 口癖」并实时同步聊天
+          </div>
+        </div>
+      </div>
+      <div id="roster-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3"></div>
+    </section>
+
+    <!-- 02 实训中心 (11人 x 3关 = 33关) -->
+    <section id="tab-training" class="hidden">
+      <div class="paper-sheet p-4 space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b" style="border-color:var(--line);">
+          <div>
+            <span class="stamp-chip" id="training-stamp">岗位技能实训 · 11 人 × 3 关 = 33 关</span>
+            <h2 class="font-serif-sc text-base font-bold mt-1" id="training-heading">多手感交互实训考核台</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="meta-chip font-mono-code">已通关 <span id="cleared-count">0</span> / 33</span>
+            <span class="meta-chip font-mono-code" id="training-timer">⏱ 30s</span>
+            <span class="meta-chip font-mono-code" id="training-err">容错 2/2</span>
+          </div>
+        </div>
+        <div id="training-emp-tabs" class="flex flex-wrap gap-1.5"></div>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" class="btn-fine active text-xs" id="lvl-btn-0" onclick="selectTrainingLevel(0)">第 1 关 · 基础</button>
+          <button type="button" class="btn-fine text-xs" id="lvl-btn-1" onclick="selectTrainingLevel(1)">第 2 关 · 进阶</button>
+          <button type="button" class="btn-fine text-xs" id="lvl-btn-2" onclick="selectTrainingLevel(2)">第 3 关 · 极限</button>
+        </div>
+        <div id="training-arena" class="paper-inset p-4"></div>
+      </div>
+    </section>
+
+    <!-- 03 私信与客服工单 -->
+    <section id="tab-comm" class="hidden space-y-3.5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
+        <div class="lg:col-span-5 paper-sheet p-4 flex flex-col">
+          <div class="flex items-center justify-between gap-2 pb-2.5 border-b mb-2.5" style="border-color:var(--line);">
+            <div>
+              <span class="stamp-chip">WhatsApp 双视图工作台</span>
+              <h2 class="font-serif-sc text-base font-bold mt-0.5">内部私信与摸鱼小群</h2>
+            </div>
+            <div class="flex gap-1.5">
+              <button type="button" class="btn-fine text-xs py-1 px-2" onclick="openCreateGroupModal()">➕ 建群</button>
+              <button type="button" class="btn-accent text-xs py-1 px-2.5" onclick="openDmModal()">打开聊天窗口</button>
+            </div>
+          </div>
+          <div id="comm-preview-list" class="space-y-2 max-h-[420px] overflow-y-auto"></div>
+        </div>
+
+        <div class="lg:col-span-7 paper-sheet p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b" style="border-color:var(--line);">
+            <div>
+              <span class="stamp-chip" id="cs-stamp">常规客服工单 · 贞子 &amp; 老贺联合值班</span>
+              <h2 class="font-serif-sc text-base font-bold mt-0.5" id="cs-heading">双面客诉与应急公关台</h2>
+            </div>
+            <span class="meta-chip font-mono-code">已结案 <span id="cs-solved-count">0</span> 单</span>
+          </div>
+          <div id="cs-ticket-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 匿名茶水间论坛 -->
+    <section id="tab-forum" class="hidden">
+      <div class="paper-sheet p-4 space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b" style="border-color:var(--line);">
+          <div>
+            <span class="stamp-chip" id="forum-stamp">常规办公频道 · 匿名茶水间</span>
+            <h2 class="font-serif-sc text-base font-bold mt-1" id="forum-heading">内部匿名摸鱼与吐槽版</h2>
+            <p class="text-[11px] mt-0.5" style="color:var(--text-muted);">全员匿名马甲但口癖辨识度极高；回复优先读取最新「性格 / 口癖」与档案便签，绝不复读原话。</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="meta-chip font-mono-code" id="forum-count-badge">当前 2 / 30 帖</span>
+            <button type="button" class="btn-fine text-xs" onclick="refreshForumPosts()">🔄 刷新新帖</button>
+            <span class="meta-chip">我的马甲：<strong id="forum-my-nick">夜班小陈</strong></span>
+          </div>
+        </div>
+
+        <div class="paper-inset p-3 space-y-2">
+          <input id="forum-title-input" placeholder="帖子标题（选填）" />
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="forum-body-input" placeholder="在当前频道发帖，同事会看懂意图并按最新性格口癖自然接茬…" onkeydown="if(event.key==='Enter') submitForumPost()" />
+            <button type="button" class="btn-accent whitespace-nowrap" onclick="submitForumPost()">匿名发帖</button>
+          </div>
+        </div>
+
+        <div id="forum-posts-list" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- 05 占卜与兑换 -->
+    <section id="tab-exchange" class="hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
+        <div class="lg:col-span-5 paper-sheet p-4 space-y-3">
+          <span class="stamp-chip" id="div-stamp">日常香薰与运势测算</span>
+          <h2 class="font-serif-sc text-base font-bold" id="div-heading">办公桌今日签筒</h2>
+          <p class="text-xs" style="color:var(--text-muted);">消耗 10 积分抽取今日运势签，影响绩效分与口碑/认知值。</p>
+          <button type="button" class="btn-accent w-full py-2" onclick="drawFortuneSlip()">🔮 抽取今日签文 (-10)</button>
+          <div class="paper-inset p-3 text-xs space-y-1">
+            <div class="font-serif-sc font-bold" id="div-slip-title">尚未抽签</div>
+            <div id="div-slip-body" style="color:var(--text-muted);">点击上方按钮抽取今日签文。</div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 paper-sheet p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="stamp-chip">福利兑换与投喂库</span>
+              <h2 class="font-serif-sc text-base font-bold mt-0.5">茶水间兑换柜 &amp; 随身背包</h2>
+            </div>
+            <span class="meta-chip font-mono-code">余额：<span id="shop-coins">180</span></span>
+          </div>
+          <div id="shop-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          <div class="paper-inset p-3">
+            <div class="text-xs mb-1.5" style="color:var(--text-muted);">背包库存（可在私信或小群里直接投喂同事）：</div>
+            <div id="bag-list" class="flex flex-wrap gap-1.5 text-xs"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 悬浮 WhatsApp 按钮 -->
+  <button type="button" id="dm-fab-btn" onclick="openDmModal()" title="打开私信与摸鱼小群">
+    <span>💬</span>
+    <span id="dm-unread-badge" class="unread-dot" style="position:absolute;top:-4px;right:-4px;">3</span>
+  </button>
+
+  <!-- WhatsApp 双视图抽屉 -->
+  <div id="dm-backdrop" class="modal-backdrop" onclick="closeBackdrop(event, 'dm-backdrop')">
+    <div id="dm-modal-shell" class="paper-sheet w-full max-w-4xl h-[86vh] max-h-[700px] p-3.5 sm:p-4 flex flex-col" onclick="event.stopPropagation()">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b shrink-0" style="border-color:var(--line);">
+        <div class="flex items-center gap-2">
+          <span class="stamp-chip">WhatsApp 双视图</span>
+          <h2 class="font-serif-sc text-sm sm:text-base font-bold">同事私信与摸鱼小群</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" id="wa-layout-btn" class="btn-fine text-xs py-1 px-2" onclick="toggleWaSplitView()">🖥️ 视图：双栏分屏</button>
+          <button type="button" id="proactive-drawer-btn" class="btn-fine active text-xs py-1 px-2" onclick="toggleProactiveChat()">🔔 主动聊天:开</button>
+          <button type="button" class="btn-fine text-xs py-1 px-2" onclick="openCreateGroupModal()">➕ 建群</button>
+          <button type="button" id="burst-toggle-btn" class="btn-fine active text-xs py-1 px-2" onclick="toggleHumanBurst()">1-5段连发:开</button>
+          <button type="button" class="btn-accent text-xs py-1 px-2" onclick="openAiConfigModal()">⚙️ 填Key接AI</button>
+          <button type="button" class="btn-fine text-xs py-1 px-2.5" onclick="closeModalById('dm-backdrop')">✕</button>
+        </div>
+      </div>
+
+      <div id="wa-body-grid" class="flex-1 min-h-0 grid grid-cols-1 md:grid-cols-12 gap-3 pt-2.5">
+        <div id="wa-list-pane" class="md:col-span-5 flex flex-col min-h-0">
+          <div id="dm-conversations-list" class="flex-1 overflow-y-auto flex flex-col gap-2 pr-0.5"></div>
+        </div>
+
+        <div id="wa-room-pane" class="md:col-span-7 flex flex-col min-h-0">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b shrink-0" style="border-color:var(--line);">
+            <div class="flex items-center gap-2 min-w-0">
+              <button type="button" id="wa-mobile-back" class="btn-fine text-xs py-1 px-2 md:hidden" onclick="waBackToList()">← 列表</button>
+              <div id="dm-room-avatar" class="w-8 h-8 rounded overflow-hidden border shrink-0" style="border-color:var(--line);"></div>
+              <div class="min-w-0">
+                <div class="font-serif-sc text-sm font-bold truncate" id="dm-room-name">同事</div>
+                <div class="text-[10.5px] truncate" style="color:var(--text-muted);" id="dm-room-status">在线</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" id="dm-secondary-btn" class="btn-fine text-xs py-1 px-2" onclick="handleRoomSecondaryAction()">档案</button>
+            </div>
+          </div>
+
+          <div id="dm-group-members" class="hidden flex-wrap items-center gap-1 pt-1.5 text-[11px] shrink-0"></div>
+          <div id="dm-chat-feed" class="paper-inset flex-1 overflow-y-auto flex flex-col gap-2 p-3 my-2"></div>
+          <div id="dm-typing-bar" class="hidden items-center gap-1.5 text-[11px] px-1 mb-1 shrink-0" style="color:var(--text-muted);">
+            <span id="dm-typing-who">对方正在输入</span>
+            <span class="typing-dots"><span></span><span></span><span></span></span>
+          </div>
+          <div id="dm-bag-bar" class="flex flex-wrap items-center gap-1 mb-1.5 shrink-0"></div>
+          <div id="dm-chips-bar" class="flex flex-wrap gap-1 mb-2 shrink-0"></div>
+
+          <div class="flex gap-2 shrink-0">
+            <input id="dm-input" placeholder="随便聊点什么，他们会按最新「性格 / 口癖」接话（回车发送）…" onkeydown="if(event.key==='Enter') sendDmMessage()" />
+            <button type="button" id="dm-send-btn" class="btn-accent whitespace-nowrap" onclick="sendDmMessage()">发送</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 外网 / 本地 Gemini AI 脑桥配置弹窗 -->
+  <div id="ai-config-backdrop" class="modal-backdrop" onclick="closeBackdrop(event, 'ai-config-backdrop')">
+    <div class="paper-sheet max-w-md w-full max-h-[88vh] overflow-y-auto p-4" onclick="event.stopPropagation()">
+      <div class="flex justify-between items-center border-b pb-2.5 mb-3" style="border-color:var(--line);">
+        <div>
+          <span class="stamp-chip">V7.0 双引擎智脑 · 本地存储安全隔离</span>
+          <h2 class="font-serif-sc text-base font-bold mt-0.5">GitHub / Netlify 外网真 AI 脑桥</h2>
+        </div>
+        <button type="button" class="btn-fine text-xs" onclick="closeModalById('ai-config-backdrop')">✕</button>
+      </div>
+      <div class="space-y-3 text-xs">
+        <div class="paper-inset p-2.5 leading-relaxed" style="color:var(--text-muted);">
+          <div>• <strong>地区受限时怎么接真 AI？</strong> Gemini API 在部分地区受限时，可切到 <strong>OpenAI 兼容接口</strong>（填入 Base URL + Key + 模型名）。</div>
+          <div class="mt-1">• 所有密钥与地址<strong>只保存在当前浏览器本地</strong>，不会写进 HTML 文件。</div>
+          <div class="mt-1">• <strong>未配置时</strong>：自动回退到<strong>零复读本地语义引擎</strong>，并注入角色最新「性格 / 口癖」。</div>
+        </div>
+        <div>
+          <label class="block mb-1 font-medium">接口通道</label>
+          <select id="ai-provider-select" onchange="toggleAiProviderFields()">
+            <option value="compat">OpenAI 兼容接口（推荐 · 绕开 Gemini 地区限制）</option>
+            <option value="gemini">Google Gemini 直连（部分地区受限）</option>
+          </select>
+        </div>
+        <div id="ai-compat-fields" class="space-y-2.5">
+          <div>
+            <label class="block mb-1 font-medium">接口地址 Base URL</label>
+            <input id="ai-base-url-input" placeholder="例如：https://api.openai.com/v1 或兼容网关地址" />
+          </div>
+          <div>
+            <label class="block mb-1 font-medium">兼容接口 API Key</label>
+            <input type="password" id="ai-compat-key-input" placeholder="粘贴 sk-... 或对应网关 Key" />
+          </div>
+        </div>
+        <div id="ai-gemini-fields" class="hidden space-y-2">
+          <div>
+            <label class="block mb-1 font-medium">Gemini API Key（粘贴一次永久存本地）</label>
+            <input type="password" id="ai-key-input" placeholder="粘贴 AIzaSy... 开头的密钥（留空则用零复读本地引擎）" />
+          </div>
+        </div>
+        <div>
+          <label class="block mb-1 font-medium">推理模型选择</label>
+          <select id="ai-model-select" onchange="toggleCustomModelInput()">
+            <option value="gpt-4o-mini">gpt-4o-mini（兼容接口常用 · 快且稳）</option>
+            <option value="deepseek-chat">deepseek-chat（兼容接口常用）</option>
+            <option value="gemini-2.5-flash">gemini-2.5-flash（Gemini 直连）</option>
+            <option value="custom">自定义模型名称…</option>
+          </select>
+          <input id="ai-custom-model-input" class="mt-1.5 hidden" placeholder="输入模型代号，例如 gpt-4o-mini 或 gemini-2.5-flash" />
+        </div>
+        <div id="ai-test-result" class="paper-inset p-2 text-[11px] hidden"></div>
+        <div class="flex flex-wrap justify-between items-center gap-2 pt-1">
+          <button type="button" class="btn-fine text-xs" onclick="resetOldChatCache()">🧹 清理旧缓存</button>
+          <div class="flex gap-1.5">
+            <button type="button" class="btn-fine text-xs" onclick="clearGeminiConfig()">清空密钥</button>
+            <button type="button" class="btn-accent text-xs" onclick="saveAndTestGeminiConfig()">保存并测试连通</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 新建小群弹窗 -->
+  <div id="create-group-backdrop" class="modal-backdrop" onclick="closeBackdrop(event, 'create-group-backdrop')">
+    <div class="paper-sheet max-w-md w-full max-h-[88vh] overflow-y-auto p-4" onclick="event.stopPropagation()">
+      <div class="flex justify-between items-center border-b pb-2.5 mb-3" style="border-color:var(--line);">
+        <div><span class="stamp-chip">新建工作/摸鱼群</span><h2 class="font-serif-sc text-base font-bold mt-0.5">创建多人讨论组</h2></div>
+        <button type="button" class="btn-fine text-xs" onclick="closeModalById('create-group-backdrop')">✕</button>
+      </div>
+      <div class="space-y-2.5 text-xs">
+        <div><label class="block mb-1" style="color:var(--text-muted);">群名称 *</label><input id="cg-name" placeholder="例如：夜班拼单小分队" /></div>
+        <div><label class="block mb-1" style="color:var(--text-muted);">群备注</label><input id="cg-desc" placeholder="例如：拼夜宵、互相掩护" /></div>
+        <div><label class="block mb-1" style="color:var(--text-muted);">选择群成员（至少 2 人）</label><div id="cg-members-list" class="grid grid-cols-2 gap-1.5 max-h-48 overflow-y-auto"></div></div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" class="btn-fine" onclick="closeModalById('create-group-backdrop')">取消</button>
+          <button type="button" class="btn-accent" onclick="submitCreateGroup()">立即创建</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 牛皮纸员工档案夹弹窗 -->
+  <div id="dossier-backdrop" class="modal-backdrop" onclick="closeBackdrop(event, 'dossier-backdrop')">
+    <div class="w-full max-w-2xl max-h-[90vh] flex flex-col" onclick="event.stopPropagation()">
+      <div class="flex items-end justify-between px-2">
+        <div class="kraft-tab font-mono-code" id="dossier-tab-title">PERSONNEL DOSSIER // 2027 常规人事档案</div>
+        <button type="button" class="btn-fine text-xs mb-1" onclick="closeModalById('dossier-backdrop')">✕ 关闭</button>
+      </div>
+      <div id="dossier-body" class="kraft-dossier overflow-y-auto p-4 sm:p-5"></div>
+    </div>
+  </div>
+
+  <!-- 2027 制式双面电子工牌弹窗 -->
+  <div id="badge-backdrop" class="modal-backdrop" onclick="closeBackdrop(event, 'badge-backdrop')">
+    <div class="kraft-dossier max-w-lg w-full max-h-[90vh] overflow-y-auto p-4 sm:p-5" onclick="event.stopPropagation()">
+      <div class="flex justify-between items-center border-b pb-2.5 mb-3" style="border-color:var(--line-strong);">
+        <div>
+          <span class="stamp-chip" id="badge-stamp">2027 制式电子工牌 · 常规通行</span>
+          <h2 class="font-serif-sc text-base font-bold mt-0.5">双面电子工牌预览与签发</h2>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" class="btn-fine text-xs" onclick="flipBadgeCard()">↻ 翻转正反面</button>
+          <button type="button" class="btn-fine text-xs" onclick="closeModalById('badge-backdrop')">✕</button>
+        </div>
+      </div>
+
+      <div class="pass-flip-scene mb-3">
+        <div id="badge-flip-card" class="pass-flip-card">
+          <div class="pass-face p-3.5">
+            <div class="flex items-center justify-between gap-2 pb-2 mb-2.5 border-b" style="border-color:var(--line);">
+              <div class="leading-tight">
+                <div class="font-mono-code text-[10px] font-bold tracking-widest">LIMINAL CULTURE CO. · 2027 ID PASS</div>
+                <div class="text-[9.5px]" style="color:var(--text-muted);" id="badge-sub-header">AUTHORIZED STAFF IDENTIFICATION</div>
+              </div>
+              <div class="id-checker-strip w-20 h-3 rounded-[2px] border" style="border-color:var(--line);"></div>
+            </div>
+            <div class="flex items-stretch gap-3">
+              <div id="badge-photo-box" class="w-16 h-20 rounded overflow-hidden border shrink-0" style="border-color:var(--line-strong);"></div>
+              <div class="min-w-0 flex-1 flex flex-col justify-between text-xs">
+                <div class="flex items-center justify-between border-b pb-1" style="border-color:var(--line);">
+                  <span class="font-mono-code text-[10px]" style="color:var(--accent);">NO. <span id="badge-no-text">LJ-012</span></span>
+                  <span class="font-mono-code text-[9.5px]" style="color:var(--text-muted);">VALID 2027.01 - 2027.12</span>
+                </div>
+                <div class="py-1">
+                  <div class="text-[9px] font-mono-code" style="color:var(--text-muted);">NAME / 持卡人</div>
+                  <div class="font-serif-sc text-sm font-bold truncate" id="badge-name-text">夜班小陈</div>
+                </div>
+                <div class="border-t pt-1" style="border-color:var(--line);">
+                  <div class="text-[9px] font-mono-code" style="color:var(--text-muted);">DEPARTMENT &amp; ROLE</div>
+                  <div class="text-[11px] truncate" id="badge-role-text">外勤配送部 · 夜班协助员</div>
+                </div>
+              </div>
+            </div>
+            <div id="badge-rift-note" class="hidden text-[11px] mt-2.5 pt-2 border-t" style="border-color:var(--line); color:var(--vermilion);"></div>
+          </div>
+
+          <div class="pass-face pass-face-back p-4 flex flex-col justify-between">
+            <div class="flex items-center justify-between border-b pb-2" style="border-color:var(--line-strong);">
+              <span class="font-mono-code text-[10px] tracking-widest">REEMPLOYMENT ALLEY // 2027 REVERSE</span>
+              <span class="meta-chip font-mono-code" id="badge-back-no">NO. LJ-012</span>
+            </div>
+            <div class="paper-sheet p-3 text-[11px] space-y-1 my-auto">
+              <div class="font-mono-code text-[10px]" style="color:var(--accent);">ISSUING AUTHORITY · 临界文化传播有限公司</div>
+              <div id="badge-back-desc" style="color:var(--text-muted);">年度效期 2027；遗失请立即向行政部或合规法务部报备挂失。</div>
+            </div>
+            <div class="id-checker-strip w-full h-3.5 rounded-[2px] border" style="border-color:var(--line);"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-2 text-xs">
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block mb-1" style="color:var(--text-muted);">预览模板切换</label>
+            <select id="badge-emp-preset" onchange="applyBadgePreset(this.value)">
+              <option value="self">我的自定义工牌 (LJ-012)</option>
+            </select>
+          </div>
+          <div><label class="block mb-1" style="color:var(--text-muted);">工号编号</label><input id="pb-no" value="LJ-012" /></div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div><label class="block mb-1" style="color:var(--text-muted);">持卡人姓名</label><input id="pb-name" value="夜班小陈" /></div>
+          <div><label class="block mb-1" style="color:var(--text-muted);">部门与岗位</label><input id="pb-role" value="外勤配送部 · 夜班协助员" /></div>
+        </div>
+        <div><label class="block mb-1" style="color:var(--text-muted);">夹缝附注（仅夹缝模式背面/底栏显影）</label><input id="pb-origin" value="新晋边缘怪谈实习生，已登记再就业巷通行白名单。" /></div>
+      </div>
+      <div class="flex justify-end gap-2 mt-3.5">
+        <button type="button" class="btn-fine" onclick="closeModalById('badge-backdrop')">关闭</button>
+        <button type="button" class="btn-accent" onclick="saveBadgeConfig()">保存工牌设置</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 新增员工 / 入职归档弹窗 -->
+  <div id="add-emp-backdrop" class="modal-backdrop" onclick="closeBackdrop(event, 'add-emp-backdrop')">
+    <div class="paper-sheet max-w-lg w-full max-h-[88vh] overflow-y-auto p-4 space-y-2.5 text-xs" onclick="event.stopPropagation()">
+      <div class="flex justify-between items-center border-b pb-2" style="border-color:var(--line);">
+        <div>
+          <span class="stamp-chip">人事入职归档</span>
+          <h2 class="font-serif-sc text-base font-bold mt-0.5">新增员工档案</h2>
+        </div>
+        <button type="button" class="btn-fine text-xs" onclick="closeModalById('add-emp-backdrop')">✕</button>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <div><label class="block mb-1" style="color:var(--text-muted);">姓名 *</label><input id="new-emp-name" placeholder="例如：阿灯" /></div>
+        <div><label class="block mb-1" style="color:var(--text-muted);">工号</label><input id="new-emp-no" placeholder="默认自动生成 LJ-XXX" /></div>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="block mb-1" style="color:var(--text-muted);">所属部门</label>
+          <select id="new-emp-dept">
+            <option value="外勤惊吓部">外勤惊吓部</option>
+            <option value="魔药与占卜营业部">魔药与占卜营业部</option>
+            <option value="典当与财务结算部">典当与财务结算部</option>
+            <option value="线上传播与客服部">线上传播与客服部</option>
+            <option value="合规与风纪部">合规与风纪部</option>
+            <option value="后勤与通勤保障部">后勤与通勤保障部</option>
+          </select>
+        </div>
+        <div><label class="block mb-1" style="color:var(--text-muted);">匿名马甲</label><input id="new-emp-handle" placeholder="例如：@灯下摸鱼_12" /></div>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <div><label class="block mb-1" style="color:var(--text-muted);">常规岗位</label><input id="new-emp-nrole" placeholder="例如：夜班巡检专员" /></div>
+        <div><label class="block mb-1" style="color:var(--text-muted);">夹缝岗位</label><input id="new-emp-prole" placeholder="例如：夹缝提灯人" /></div>
+      </div>
+      <div><label class="block mb-1" style="color:var(--text-muted);">常规态「性格 / 口癖」</label><textarea id="new-emp-npersona" rows="2" placeholder="表面守规矩，对内护短…"></textarea></div>
+      <div><label class="block mb-1" style="color:var(--text-muted);">夹缝态「性格 / 口癖」</label><textarea id="new-emp-ppersona" rows="2" placeholder="留空则默认同步常规态口癖"></textarea></div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 items-center pt-1">
+        <label class="btn-fine text-xs cursor-pointer text-center">📷 可选上传证件照<input type="file" id="new-emp-photo-input" accept="image/*" class="hidden" onchange="previewNewEmpPhoto(event)" /></label>
+        <label class="flex items-center gap-2 cursor-pointer">
+          <input type="checkbox" id="new-emp-graylock" style="width:auto;" />
+          <span>常规页锁定默认灰头像</span>
+        </label>
+      </div>
+      <div id="new-emp-photo-preview" class="text-[11px]" style="color:var(--text-muted);">未上传照片，将使用默认灰头像兜底。</div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" class="btn-fine" onclick="closeModalById('add-emp-backdrop')">取消</button>
+        <button type="button" class="btn-accent" onclick="submitNewEmployee()">确认入职并同步</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* 1. V7.0 强制版本迁移与全站安全兜底 */
+      var OA_CACHE_VERSION = "v7_zero_echo";
+      var STORAGE_KEY = "reemployment_alley_oa_v7_zero_echo";
+      var LEGACY_KEYS = [
+        "reemployment_alley_oa_2027_persona_v6",
+        "reemployment_alley_oa_2027_persona_v3",
+        "reemployment_alley_oa_2027_v2",
+        "reemployment_alley_oa_2027_v1"
+      ];
+      var AI_KEY_STORAGE = "reemployment_alley_gemini_key_v1";
+      var AI_MODEL_STORAGE = "reemployment_alley_gemini_model_v1";
+      var AI_PROVIDER_STORAGE = "reemployment_alley_ai_provider_v1";
+      var AI_BASE_URL_STORAGE = "reemployment_alley_ai_base_url_v1";
+      var AI_COMPAT_KEY_STORAGE = "reemployment_alley_ai_compat_key_v1";
+
+      window.addEventListener("error", function () {
+        try { showToast("已拦截运行异常并切换安全兜底。"); } catch (e) {}
+      });
+      window.addEventListener("unhandledrejection", function (ev) {
+        try { ev.preventDefault(); } catch (e) {}
+      });
+
+      var memStore = {};
+      var safeStorage = {
+        get: function (k) {
+          try { if (window.localStorage) return window.localStorage.getItem(k); } catch (e) {}
+          return Object.prototype.hasOwnProperty.call(memStore, k) ? memStore[k] : null;
+        },
+        set: function (k, v) {
+          try { if (window.localStorage) { window.localStorage.setItem(k, v); return; } } catch (e) {}
+          memStore[k] = String(v);
+        },
+        remove: function (k) {
+          try { if (window.localStorage) { window.localStorage.removeItem(k); return; } } catch (e) {}
+          delete memStore[k];
+        }
+      };
+
+      // 版本迁移：清理所有旧版对话缓存，仅保留头像与自定义工牌设置
+      (function runVersionMigration() {
+        try {
+          var currentVer = safeStorage.get("reemployment_alley_oa_ver");
+          if (currentVer !== OA_CACHE_VERSION) {
+            var keptHeadshots = null;
+            var keptConcepts = null;
+            var keptBadge = null;
+            for (var i = 0; i < LEGACY_KEYS.length; i++) {
+              var raw = safeStorage.get(LEGACY_KEYS[i]);
+              if (raw) {
+                try {
+                  var parsed = JSON.parse(raw);
+                  if (parsed.headshots) keptHeadshots = parsed.headshots;
+                  if (parsed.conceptArts) keptConcepts = parsed.conceptArts;
+                  if (parsed.playerBadge) keptBadge = parsed.playerBadge;
+                } catch (e) {}
+                safeStorage.remove(LEGACY_KEYS[i]);
+              }
+            }
+            if (keptHeadshots || keptConcepts || keptBadge) {
+              safeStorage.set(STORAGE_KEY, JSON.stringify({
+                headshots: keptHeadshots || { normal: {}, rift: {} },
+                conceptArts: keptConcepts || { normal: {}, rift: {} },
+                playerBadge: keptBadge || undefined
+              }));
+            }
+            safeStorage.set("reemployment_alley_oa_ver", OA_CACHE_VERSION);
+          }
+        } catch (e) {}
+      })();
+
+      function safeHtml(str) {
+        if (str === null || str === undefined) return "";
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function nowClock() {
+        var d = new Date();
+        return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+      }
+
+      function showToast(msg) {
+        var el = document.getElementById("toast-box");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(window._toastTimer);
+        window._toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2600);
+      }
+
+      window.closeModalById = function (id) {
+        var el = document.getElementById(id);
+        if (el) el.classList.remove("open");
+      };
+      window.closeBackdrop = function (e, id) {
+        if (e && e.target && e.target.id === id) window.closeModalById(id);
+      };
+
+      function readImageFile(file, cb) {
+        if (!file) return cb("");
+        try {
+          var reader = new FileReader();
+          reader.onload = function (ev) { cb(ev.target && ev.target.result ? ev.target.result : ""); };
+          reader.onerror = function () { cb(""); };
+          reader.readAsDataURL(file);
+        } catch (e) { cb(""); }
+      }
+
+      /* 2. 全员 11 人设定（含表里可编辑「性格 / 口癖」与全员护短底色） */
+      var EMPLOYEES = [
+        {
+          id: "ajiang", no: "LJ-001", dept: "外勤惊吓部", name: "阿僵", anonHandle: "@子时准点送达_01",
+          nRole: "夜间同城配送员", nTenure: "工龄 3 年",
+          nPersona: "反应慢半拍的复古派，完全无法理解现代潮语和网络梗，会把所有比喻字面直译（打电话以为要揍手机，网上冲浪以为去海边玩水）；说话短句直白、偶尔漏标点，极其守时且对内笨拙护短。",
+          nSummary: "负责夜间文件与防潮物资配送，作息极度规律，准点率全公司第一。",
+          nOutfit: "防晒宽檐斗笠、薄面纱与长柄油纸伞，核对清单认真一丝不苟。",
+          nNotes: ["【行政考勤】：连续 36 个月零迟到，字面理解能力极强，交代任务请勿使用网络黑话。"],
+          pRole: "外勤惊吓部 · 夜路专员", pTenure: "死年距今 180 年",
+          pPersona: "骨节咔哒响的直白怪谈，依然把现代潮语按字面意思理解并一本正经做出荒诞回应；不善言辞但全员护短，遇事只会用最笨拙直白的方式挡在自己人前面。",
+          pOrigin: "清末病弱早夭少爷/无名小尸套壳（中式僵尸正太）",
+          pOutfit: "暗青灰旧长衫配镇尸黄符、赶尸铃与香火串珠，子时至寅时夜路跳行。",
+          pAbility: "【夜路跳行】留黄符糯米圈与赶尸铃刷业绩；活地图追踪、过耳不忘。",
+          pLimits: "走太快关节僵硬；黄符不可离身太远；被问年龄和潮语会卡壳。",
+          pNotes: ["【贞子便签】：谢谢阿僵昨晚帮我扶正小电视天线……"],
+          noNormalPhoto: false
+        },
+        {
+          id: "elsa", no: "LJ-002", dept: "魔药与占卜营业部", name: "艾尔莎", anonHandle: "@午夜炉火不打烊_02",
+          nRole: "草药香薰与塔罗顾问", nTenure: "工龄 4 年",
+          nPersona: "表面笑眯眯、礼貌周全、极其好相处的后勤顾问，满口好的呢辛苦啦；骨子里极其厌蠢，表面越温柔每一句话里的刺扎得越准，最擅长气死阿努比斯，对内全员护短。",
+          nSummary: "主理晚间手工香薰定制与情绪塔罗咨询，客户复购率极高。",
+          nOutfit: "复古宽檐帽配酒红针织开衫与长裙，骑二手电动代步车上下班。",
+          nNotes: ["【行政备注】：性格看似温婉实则毒舌扎心，但有外人欺负同事时她第一个冲上去骂街。"],
+          pRole: "魔药与占卜营业部 · 25时摊主", pTenure: "焚烬后 310 年",
+          pPersona: "御姐毒舌、严重厌蠢症患者，笑盈盈用最礼貌的敬语把蠢话刺到无地自容；专克阿努比斯的古板规矩，真有外人或 ACMA 动到自家同事时火力全开护短。",
+          pOrigin: "被冤杀剥夺名字的普通姑娘执念（欧洲猎巫女巫原型）",
+          pOutfit: "尖帽吊坠、半脸火刑旧灼痕不遮、露腰短上衣与焦木长杖。",
+          pAbility: "【25时占卜摊】凌晨0-1点街边折叠桌收真话当柴火烧，香包小灵验。",
+          pLimits: "连用大火旧疤发烫；一见城管巡逻立刻收摊闪回夹缝。",
+          pNotes: ["【老贺批注】：求你骑电驴慢点，也少在群里用敬语把阿努比斯气炸毛。"],
+          noNormalPhoto: false
+        },
+        {
+          id: "medusa", no: "LJ-003", dept: "典当与财务结算部", name: "美杜莎", anonHandle: "@死当契约不打折_03",
+          nRole: "风控暨古玩估价主管", nTenure: "工龄 6 年",
+          nPersona: "理智疏离、不爱寒暄，日常绝不戴墨镜全靠自己收束视线；私下是个明目张胆的奸商，报价贵得离谱却让人不得不买账，但对内极其护短兜底。",
+          nSummary: "负责高价值器物估值、合同风控与部门财务复核，审核极为严谨。",
+          nOutfit: "咖棕长风衣与高领丝质衬衫，古典石雕感瘦长身形；日常绝不戴墨镜，以发饰收束造型。",
+          nNotes: ["【行政备注】：契约精神极强，明码标价绝不打折；请勿长时间直视主管面部发呆。"],
+          pRole: "典当与财务结算部 · 夹缝当铺主管", pTenure: "受罚至今 2400 年",
+          pPersona: "优雅冷冽、不戴墨镜靠石化收束藏蛇；谈生意时是个彻头彻尾的黑心奸商、定价狠辣却让人不得不找她典当；真遇上自己人出事会毫不犹豫出手保下。",
+          pOrigin: "希腊戈耳工融合原型（仅名美杜莎，无斯忒诺后缀）",
+          pOutfit: "绝不戴墨镜！平时靠蛇石化收束把蛇藏起，戴宝石/矿石异头或石像人头；本相银鳞毒蛇盘成神像异首。",
+          pAbility: "【石化当铺】收当名字/记忆/诅咒/影子；路人直视超三秒触发限时弱石化（几分钟自解）。",
+          pLimits: "无墨镜遮挡；永久石化仅限夹缝当铺内部逾期欠条封存开启。",
+          pNotes: ["【阿努比斯便签】：主管那套规矩倒还算讲究，就是定价实在有失古风。"],
+          noNormalPhoto: false
+        },
+        {
+          id: "sadako", no: "LJ-004", dept: "线上传播与客服部", name: "贞子", anonHandle: "@深夜雪花屏_04",
+          nRole: "深夜电台与线上客服", nTenure: "工龄 2 年",
+          nPersona: "重度社恐，因为紧张全程面无表情，常被不熟的人误以为是高冷酷哥/酷姐；其实极其怕和人说话，打字删删改改半天、大量省略号，对内护短时会鼓起勇气挡在前面。",
+          nSummary: "负责深夜助眠音频节目编排与线上客诉安抚，声音轻柔。",
+          nOutfit: "做旧牛仔裤配宽松米白卫衣，长发微遮视线，工位常备一台复古小显示器。",
+          nNotes: ["【行政备注】：面无表情纯属社恐紧张，点外卖建议直接帮她拍板。"],
+          pRole: "线上传播与客服部 · 深夜电台客服", pTenure: "井底回声 35 年",
+          pPersona: "重度社恐被误认成冷酷高人；体内由多个灵魂拼合而成，导致严重选择困难、言行前后极度矛盾（上一秒阴森吓人下一秒突然退缩道歉、标点混乱），但护短时所有灵魂罕见一致。",
+          pOrigin: "废井深水无数无名未竟遗言混沌（《午夜凶铃》套壳 · 双性/中性）",
+          pOutfit: "废土拼接白裹布绑带与破裤裙，脖颈带井绳痕，怀抱晃悠老式小电视。",
+          pAbility: "【7天弱诅咒 + 暗面私货】明面借屏幕雪花传播刷KPI；暗面关屏前塞无名遗言求我听到了。",
+          pLimits: "严重社恐怕鬼、重度选择困难、怕断网掉回夹缝。",
+          pNotes: ["【全组共识】：今晚继续帮贞子凑三条温柔听众回复。"],
+          noNormalPhoto: false
+        },
+        {
+          id: "anubis", no: "LJ-005", dept: "典当与财务结算部", name: "阿努比斯", anonHandle: "@立规矩老古董_05",
+          nRole: "后院古董仓储与规矩督导", nTenure: "工龄 5 年",
+          nPersona: "常规页固定灰头像；念旧的老古董，极有仪式感，喜欢直接立规矩并当场执行（绝不像老贺那样碎碎念唠叨）；表面端着优雅古板做派，实则极易破功炸毛，尤其容易被艾尔莎、阿涟、三更敲气死，对内极其护短。",
+          nSummary: "常驻后院核对老物件与规章制度，向来言出法随、不讲废话。",
+          nOutfit: "留守后院仓储区域工作；常规行政名录统一使用系统默认灰头像。",
+          nNotes: ["【行政备注】：讲究古礼与仪式感，最忌讳有人弄乱他的器物阵列或嬉皮笑脸顶撞规矩。"],
+          pRole: "典当与财务结算部 · 仪式立规与押运官", pTenure: "冥界称魂 3200 年",
+          pPersona: "常规页锁定默认灰头像；讲究千年古礼与仪式感的老古董，立规矩直接雷厉风行执行；表面庄严优雅，实则脾气一点就着极易破功炸毛，天天被艾尔莎阴阳、阿涟掀规矩、三更敲强迫症重排古董气到血压飙升，护短时却把全队护在天平后面。",
+          pOrigin: "古埃及胡狼头死神（仅限夹缝现身 · 易破功老古董）",
+          pOutfit: "黑金胡狼神官服，手持真理羽毛与天平，私下收集旧器物、讲究祭祀般整齐仪式。",
+          pAbility: "【真理天平】称量死当品因果权重，直接立下界限并执行押运。",
+          pLimits: "常规页锁定默认灰头像；表面优雅实则极易被艾尔莎/阿涟/三更敲/阿僵气破功。",
+          pNotes: ["【艾尔莎便签】：真有意思，只要把他的香炉往左挪半寸，某位古神三秒内必破功。"],
+          noNormalPhoto: true
+        },
+        {
+          id: "zhenbianmeng", no: "LJ-006", dept: "魔药与占卜营业部", name: "枕边梦", anonHandle: "@医用绷带第43卷_06",
+          nRole: "睡眠安抚与调香专员", nTenure: "工龄 3 年",
+          nPersona: "永远没睡醒的策划，哈欠连天、语无伦次，打字经常打一半睡着或漏字（无翅膀无尾巴）；性格软绵绵好说话，关键时刻极度护短。",
+          nSummary: "负责定制助眠香包与作息调理方案，语速偏慢、性格温和。",
+          nOutfit: "宽松米色风衣、长围巾与白色医用绷带缠绕造型（定稿无任何额外饰件）。",
+          nNotes: ["【行政备注】：每月报销固定包含医用弹性绷带耗材，无翅无尾塑形专用。"],
+          pRole: "魔药与占卜营业部 · 资深调香师", pTenure: "梦魇凝形 950 年",
+          pPersona: "日常梦呓般游离、哈欠连天（减法定稿：无翅膀、无尾巴，纯白雾靠医用白绷带塑形）；一旦绷带缠紧进入状态，语气骤然清醒冷冽，像在别人梦里精准替自己人改剧本护短。",
+          pOrigin: "西方梦魇/魅魔神话本土化显化（减法定稿：无翅膀、无尾巴）",
+          pOutfit: "催眠白雾躯体靠医用白绷带一圈圈缠紧塑形，绝无翅膀与尾巴。",
+          pAbility: "【催眠白雾】编织安神梦境、安抚失控怨念，调配入梦香薰。",
+          pLimits: "无翅无尾；出门前必须缠好绷带塑形，否则雾气会散开。",
+          pNotes: ["【算盘账本】：本月医用绷带已领用 42 卷，自己人用度已悄悄核销。"],
+          noNormalPhoto: false
+        },
+        {
+          id: "hemingsi", no: "LJ-007", dept: "合规与风纪部", name: "贺铭思（老贺）", anonHandle: "@周五1730准点下班_07",
+          nRole: "外联公关与法务专员", nTenure: "工龄 7 年",
+          nPersona: "全公司最操心的部门大爹，爱唠叨作息与安全，最擅长游走在规则灰色地带，用圆滑世故的灰色办法帮大家掩盖工作失误；全员护短担当。",
+          nSummary: "负责外部单位沟通、场地报备与票据合规初审，擅长应急公关。",
+          nOutfit: "皱巴巴深灰西装、黑框眼镜、随身携带朱砂色签字笔与一叠报销发票。",
+          nNotes: ["【行政备注】：周五 17:30 后非紧急公关事件请勿致电，他要准点喝冰啤酒。"],
+          pRole: "合规与风纪部 · 外交官兼半灰公关督导", pTenure: "境界调停 1900 年",
+          pPersona: "灰色地带护短大爹，嘴上碎碎念唠叨不停，手里却永远用灰色路子把大家捅出的篓子擦得干干净净；与阿努比斯的直接立规矩截然不同，专走圆滑变通暗线。",
+          pOrigin: "古希腊边界与狡辩之神赫尔墨斯原型（32岁胡茬疲惫法务大叔）",
+          pOutfit: "褪去西装外套，手持朱砂符笔抹除认知穿帮痕迹，黑白两道通吃。",
+          pAbility: "【朱砂洗地】把超标灵异事故圆成水管热胀冷缩或消防演练，对接 ACMA。",
+          pLimits: "周五 17:30 执念准时喝冰啤酒；常年替全公司背锅写检讨。",
+          pNotes: ["【全员公认】：全靠老贺在灰色地带兜着才没被 ACMA 贴封条。"],
+          noNormalPhoto: false
+        },
+        {
+          id: "alian", no: "LJ-008", dept: "外勤惊吓部", name: "阿涟", anonHandle: "@雨夜顺风电驴_08",
+          nRole: "雨夜路况调度专员", nTenure: "工龄 2 年",
+          nPersona: "热爱机车改装与极限运动的热血少年，酷拽外表下是嘴硬心软的笨蛋帅哥，爱用啧和帅炸，遇事直球不绕弯，最爱掀翻阿努比斯的古板规矩，对内全员护短。",
+          nSummary: "负责雨天低洼路段勘察与夜间外勤接驳，骑行技术稳健。",
+          nOutfit: "全覆式反光摩托头盔、连体防水雨衣与防滑雨靴，极少摘下头盔。",
+          nNotes: ["【行政备注】：雨天外勤响应速度全组第一，但总因无视仪式流程把阿努比斯气炸。"],
+          pRole: "外勤惊吓部 · 地下室与雨夜专员", pTenure: "河道湿痕 120 年",
+          pPersona: "踩着幽冥油门飙车的机车少年，喜欢一切够酷够危险的东西；嘴硬心软的笨蛋帅哥，最爱横冲直撞气死阿努比斯，关键时刻永远第一个冲出去捞自己人。",
+          pOrigin: "东亚水鬼 / 浴室湿脚印怪谈（半透明水状青年）",
+          pOutfit: "夹缝内为半透明水状身躯配防水短裤，现实戴反光摩托头盔与连体雨衣遮挡。",
+          pAbility: "【水洼瞬移】借雨夜积水与地下室管道潜行侦查、留湿脚印。",
+          pLimits: "怕正午烈日暴晒蒸发；头盔面罩起雾时需要擦拭。",
+          pNotes: ["【末班车纸条】：阿涟骑车最稳，虽然天天把阿努比斯气到跳脚。"],
+          noNormalPhoto: false
+        },
+        {
+          id: "sangeng", no: "LJ-009", dept: "外勤惊吓部", name: "三更敲", anonHandle: "@三楼夜半弹珠_09",
+          nRole: "老楼夜间巡更员", nTenure: "工龄 2 年",
+          nPersona: "贪玩好动的小朋友心性，爱凑热闹摸鱼，但骨子里有严重的强迫症（东西没对齐或时间差一秒就会抓狂）；经常因为强迫症发作把阿努比斯摆好的老古董阵仗全打乱，对内护短。",
+          nSummary: "负责老旧办公楼夜间门禁与声学设备巡检，手脚麻利。",
+          nOutfit: "歪歪扭扭双马尾、宽松风衣外套，口袋里总装着几颗彩色玻璃弹珠。",
+          nNotes: ["【行政备注】：禁止在财务室门口拍弹珠，也别让她靠近阿努比斯的古董展示架。"],
+          pRole: "外勤惊吓部 · 老楼深夜弹珠专员", pTenure: "老楼回响 80 年",
+          pPersona: "爱玩又偏执的小朋友打更人，把报时和弹珠当游戏；严重强迫症患者，看到差半毫米没对齐就非要上手重排，专克阿努比斯仪式感，护短时极其护犊子。",
+          pOrigin: "老居民楼半夜楼板弹珠声怪谈（调皮强迫症双马尾小女孩）",
+          pOutfit: "暗红旧衣配玻璃弹珠，借老楼钢筋与空腔制造三更弹珠回响。",
+          pAbility: "【声学共振】低成本制造深夜怪响刷失眠认知，极难被锁定。",
+          pLimits: "贪玩兼强迫症发作容易敲裂玻璃，每次都要被算盘扣绩效。",
+          pNotes: ["【算盘扣款】：打碎走廊玻璃杯两只，扣绩效 16 分（对内已悄悄减半）。"],
+          noNormalPhoto: false
+        },
+        {
+          id: "mobanche", no: "LJ-010", dept: "后勤与通勤保障部", name: "末班车", anonHandle: "@末节车厢死鱼眼_10",
+          nRole: "夜班通勤末节车厢乘务员", nTenure: "工龄 3 年",
+          nPersona: "不是司机，而是站在最后一节车厢盯着人看的乘务员；天天看着满车厢加班牛马，染上极重班味、厌世到想让世界赶紧毁灭、狂爱摸鱼，偏偏自己严重晕车，一边晕车吐魂一边死鱼眼护着同事。",
+          nSummary: "负责夜班接驳末节车厢秩序盯梢与站台核验（非驾驶员）。",
+          nOutfit: "长款深色风衣、厚针织围巾、黑手套与口罩捂得严严实实，太阳穴常贴生姜晕车贴。",
+          nNotes: ["【行政备注】：他不开车，只站最后一节车厢盯人；本人重度晕车，严禁在末节车厢吃重味食物。"],
+          pRole: "外勤惊吓部 · 末节车厢守望乘务", pTenure: "末班时刻表 65 年",
+          pPersona: "站在最后一节车厢盯着乘客看的幽灵乘务（非司机）；看透夜班牛马的绝望后班味极重、厌世想让世界毁灭、狂爱摸鱼，偏偏自己严重晕车，脸色发绿还死鱼眼护短自家同事。",
+          pOrigin: "末班车眼神尾随怪谈（躯干四肢长满眼睛的多眼青年 · 末节车厢乘务）",
+          pOutfit: "现实用长风衣围巾手套捂严实；夹缝态站在末节车厢阴影里盯着尾排乘客，满身眼睛微眯。",
+          pAbility: "【末节盯梢】站立于末节车厢监控跨界乘客与异常视线，往返死角站台。",
+          pLimits: "重度黑眼圈且自己严重晕车；憋在围巾里满嘴班味与毁灭欲，但对内极护短。",
+          pNotes: ["【阿僵便签】：抽屉第二格放了新买的生姜晕车贴，末节车厢扶手擦干净了。"],
+          noNormalPhoto: false
+        },
+        {
+          id: "suanpan", no: "LJ-011", dept: "典当与财务结算部", name: "算盘", anonHandle: "@无发票一律驳回_11",
+          nRole: "首席财务会计", nTenure: "工龄 8 年",
+          nPersona: "常规页固定灰头像；全程笑眯眯的守财奴，和气生财挂嘴边，但一毛不拔、三句不离成本、折旧和报销扣款；宰外人毫不手软，算到自己人头上却总会悄悄抹零护短。",
+          nSummary: "负责全公司成本核算、预算审批与报销核销，和气生财却铁面无私。",
+          nOutfit: "深棕财务马甲，常年坐镇账房隔间；常规行政名录统一使用系统默认灰头像。",
+          nNotes: ["【行政备注】：永远笑眯眯拨算珠，所有报销单据必须附正规抬头，超标一分钱都会被笑着驳回。"],
+          pRole: "典当与财务结算部 · 首席出纳", pTenure: "老当铺记账 500 年",
+          pPersona: "常规页锁定默认灰头像；笑眯眯的阴间守财奴，算盘珠子打得噼啪响，万物皆可折算阳寿与违约金，宰人时依然保持最和善的微笑，但护短时总会悄悄帮同事抹零。",
+          pOrigin: "老当铺自鸣红木黄铜算盘器物灵（整颗头为红木黄铜算盘）",
+          pOutfit: "暗金账房长袍，算珠随心念自动噼啪拨动，随身带小黑板记扣款。",
+          pAbility: "【铁算核销】精准结算香火钱汇率、认知抽成与逾期复利。",
+          pLimits: "常规页锁定默认灰头像；笑眯眯扣钱最狠，需定期用核桃油保养算珠。",
+          pNotes: ["【老贺哀嚎】：求你别笑眯眯拨算珠了，我太阳穴突突跳。"],
+          noNormalPhoto: true
+        }
+      ];
+
+      /* 3. 全局状态 */
+      window.appState = {
+        isRift: false,
+        deptFilter: "ALL",
+        coins: 180,
+        cognition: 420,
+        bag: ["表世界特辣麻辣烫", "生姜晕车贴"],
+        headshots: { normal: {}, rift: {} },
+        conceptArts: { normal: {}, rift: {} },
+        activeDossierId: null,
+        isEditingDossier: false,
+        activeGameId: "ajiang",
+        activeGameLevel: 0,
+        clearedLevels: {},
+        grades: {},
+        errorsInRound: 0,
+        timeLeft: 30,
+        laneProgress: 0,
+        rhythmPos: 0,
+        rhythmDir: 1,
+        rhythmHits: 0,
+        packLoad: 0,
+        patrolSafe: true,
+        patrolHold: 0,
+        selectedMineIndices: [],
+        auditAnswer: "",
+        waSplitView: true,
+        waMobilePane: "list",
+        dmChatType: "group",
+        activeDmId: "hemingsi",
+        activeGroupId: "grp_core5",
+        unreadByEmp: { anubis: 1 },
+        unreadByGroup: { grp_core5: 2 },
+        dmLastTs: {
+          hemingsi: 1001, medusa: 1002, anubis: 1015, zhenbianmeng: 1003,
+          ajiang: 1004, elsa: 1005, sadako: 1006, alian: 1007,
+          sangeng: 1008, mobanche: 1009, suanpan: 1010
+        },
+        groupLastTs: { grp_core5: 1025, grp_slack: 1018, grp_night: 1012 },
+        humanBurst: true,
+        proactiveEnabled: true,
+        isSendingDm: false,
+        csSolvedNormal: 0,
+        csSolvedRift: 0,
+        csIndexNormal: 0,
+        csIndexRift: 0,
+        lastForumRefreshAt: 0,
+        usedSeedIds: { normal: [], rift: [] },
+        recentReplyHistory: [],
+        lastModifiedEmpId: null,
+        badgePresetId: "self",
+        playerBadge: {
+          no: "LJ-012",
+          name: "夜班小陈",
+          role: "外勤配送部 · 夜班协助员",
+          origin: "新晋边缘怪谈实习生，已登记再就业巷通行白名单。"
+        }
+      };
+
+      /* 4. 33 关非答题交互实训库 */
+      var TRAINING_BANK = {
+        ajiang: {
+          mechanic: "左右分流 / 节拍铃 / 排雷",
+          levels: [
+            { kind: "lane", title: "夜路配送 · 侧道分流", prompt: "按 ←/→ 或按钮将夜间包裹分流至【左侧安全巷道】（完成 3 次）：", leftLabel: "← 转入安全侧巷", rightLabel: "→ 穿行主干道", target: 0, riftNote: "夹缝规则反转：阴风从左侧灌入，改走右侧暗角！" },
+            { kind: "rhythm", title: "巡检铃音 · 节拍卡点", prompt: "盯准游标落入中央红框时点击【卡点敲击】3 次：", hitsNeed: 3, riftNote: "夹缝规则反转：赶尸铃频率加快，注意预判。" },
+            { kind: "mine", title: "暴雨急件 · 挑出 2 份异常单", prompt: "点选 2 份需要拦截的异常回执单：", items: ["地址完整·23:50", "封条撕裂·漏湿痕", "准点签收·双联单", "无收件人·超速件"], ans: [1, 3], riftNote: "夹缝规则反转：破损黄符会泄漏阴气。" }
+          ]
+        },
+        elsa: {
+          mechanic: "巡检盯梢 / 排雷 / 装箱配比",
+          levels: [
+            { kind: "patrol", title: "晚间摊位 · 巡检稳控", prompt: "按住【稳住台面】撑满 100%，红灯警报亮起时立刻松手：", goal: 100, riftNote: "夹缝规则反转：25 时摊位真话炉火极易引来巡查。" },
+            { kind: "mine", title: "客户访谈 · 挑出 2 处矛盾", prompt: "找出前后矛盾的两条记录：", items: ["甲：刚到巷口", "乙：借走了打火机", "丙：炉灰完全冷却", "甲：打火机早丢了"], ans: [1, 3], riftNote: "夹缝规则反转：余烬会烧出真话破绽。" },
+            { kind: "pack", title: "草药香包 · 精确配比 60", prompt: "装填干花与树脂至 60（达到 100 会超载）：", targetLoad: 60, riftNote: "夹缝规则反转：火刑旧疤发烫，剂量波动加剧。" }
+          ]
+        },
+        medusa: {
+          mechanic: "排雷 / 左右分流 / 账目勾稽",
+          levels: [
+            { kind: "mine", title: "典当合同 · 剔除 2 项霸王条款", prompt: "选出不合规的两条条款：", items: ["月息标准费率", "单方面永久扣押工牌", "无抵押无限期赊账", "双联纸质回执"], ans: [1, 2], riftNote: "夹缝规则反转：逾期欠条将触发内部石化封存。" },
+            { kind: "lane", title: "柜台接待 · 视线分流", prompt: "将访客引导至【左侧预约窗口】（完成 3 次）：", leftLabel: "← 预约窗口", rightLabel: "→ 无预约直闯", target: 0, riftNote: "夹缝规则反转：石化收束收紧，禁止直视超三秒。" },
+            { kind: "audit", title: "违约金复核", prompt: "本金 100 加上违约金 35，总计多少？", placeholder: "输入数字", accept: ["135"], riftNote: "夹缝规则反转：坏账账本自动翻页。" }
+          ]
+        },
+        sadako: {
+          mechanic: "节拍调频 / 排雷 / 账目勾稽",
+          levels: [
+            { kind: "rhythm", title: "深夜电台 · 频段校准", prompt: "游标经过中央红框时点击【锁定频段】3 次：", hitsNeed: 3, riftNote: "夹缝规则反转：雪花噪点里混入了无名遗言。" },
+            { kind: "mine", title: "后台留言 · 清理 2 条垃圾广告", prompt: "挑出 2 条需要屏蔽的无效信号：", items: ["听众点歌·晚安", "暴富刷单垃圾链接", "系统断网错误码", "深夜助眠白噪音"], ans: [1, 2], riftNote: "夹缝规则反转：别误删关屏前最后一秒的求救。" },
+            { kind: "audit", title: "播音时长核对", prompt: "3 段 4 分钟音频合计多少分钟？", placeholder: "输入数字", accept: ["12"], riftNote: "夹缝规则反转：倒计时还剩 7 天。" }
+          ]
+        },
+        anubis: {
+          mechanic: "装箱配比 / 排雷 / 账目勾稽",
+          levels: [
+            { kind: "pack", title: "古董仪轨 · 精确配比 60", prompt: "按古礼规矩往器物箱放入 60（勿超 100）：", targetLoad: 60, riftNote: "夹缝规则反转：真理天平对因果重量极度敏感。" },
+            { kind: "mine", title: "立规稽查 · 挑出 2 件违规混放物", prompt: "不可与古董同箱存放的两件物品：", items: ["青铜礼器 3kg", "高热易燃杂物", "未封边碎镜", "防震黄麻垫"], ans: [1, 2], riftNote: "夹缝规则反转：别把现代零食袋塞进仪式礼箱，否则当场破功。" },
+            { kind: "audit", title: "礼器毛重合计", prompt: "3kg 礼器箱 + 6kg 典当箱合计多少 kg？", placeholder: "输入数字", accept: ["9", "9kg"], riftNote: "夹缝规则反转：规矩已立，差一钱都不行。" }
+          ]
+        },
+        zhenbianmeng: {
+          mechanic: "装箱配比 / 排雷 / 巡检盯梢",
+          levels: [
+            { kind: "pack", title: "白雾塑形 · 绷带配比 60", prompt: "补充医用绷带与安神雾至 60（无翅无尾塑形）：", targetLoad: 60, riftNote: "夹缝规则反转：催眠白雾浓度翻倍，慢点缠。" },
+            { kind: "mine", title: "助眠香方 · 剔除 2 味刺激原料", prompt: "挑出不适合失眠客户的原料：", items: ["高浓度提神薄荷", "洋甘菊舒缓露", "浓烈烟草香精", "雪松安神底油"], ans: [0, 2], riftNote: "夹缝规则反转：噩梦雾气正在渗出绷带。" },
+            { kind: "patrol", title: "午休值守 · 稳控", prompt: "按住【保持平稳】撑满进度条：", goal: 100, riftNote: "夹缝规则反转：别在巡检时睡着了。" }
+          ]
+        },
+        hemingsi: {
+          mechanic: "排雷 / 左右分流 / 账目勾稽",
+          levels: [
+            { kind: "mine", title: "外联简报 · 找出 2 处穿帮点", prompt: "挑出需要公关润色的两处漏洞：", items: ["正常维修公告", "同一秒跨区刷卡记录", "合规演练备案号", "无雨天气却留湿脚印"], ans: [1, 3], riftNote: "夹缝规则反转：ACMA 稽查员正在调阅原始录像。" },
+            { kind: "lane", title: "舆情分流 · 归口处理", prompt: "将群众咨询分流至【左侧常规说明】（3 次）：", leftLabel: "← 常规技术说明", rightLabel: "→ 公开承认异常", target: 0, riftNote: "夹缝规则反转：守住巧合红线，绝不确证。" },
+            { kind: "audit", title: "招待费核减", prompt: "餐费 85 元减去超标 25 元，可报销多少？", placeholder: "输入数字", accept: ["60"], riftNote: "夹缝规则反转：朱砂笔墨水快见底了。" }
+          ]
+        },
+        alian: {
+          mechanic: "巡检盯梢 / 排雷 / 左右分流",
+          levels: [
+            { kind: "patrol", title: "雨夜骑行 · 避开强光", prompt: "按住【低速潜行】撑满进度，强光警报亮起时松手：", goal: 100, riftNote: "夹缝规则反转：水洼倒影里多了一双眼睛。" },
+            { kind: "mine", title: "路段排查 · 选出 2 处危险点", prompt: "挑出需要绕行的两个点位：", items: ["强光探照灯口", "背阴积水涵洞", "高温烘干机排风口", "夜间公交专用道"], ans: [0, 2], riftNote: "夹缝规则反转：正午阳光会直接蒸发水汽。" },
+            { kind: "lane", title: "积水绕行 · 路线分流", prompt: "将机车切换至【左侧背阴辅路】（3 次）：", leftLabel: "← 背阴辅路", rightLabel: "→ 暴晒高架", target: 0, riftNote: "夹缝规则反转：暗渠水位正在上涨。" }
+          ]
+        },
+        sangeng: {
+          mechanic: "节拍卡点 / 排雷 / 账目勾稽",
+          levels: [
+            { kind: "rhythm", title: "老楼巡更 · 弹珠节拍", prompt: "游标落入红框时点击【轻敲测试】3 次：", hitsNeed: 3, riftNote: "夹缝规则反转：三更回声会自动放大三倍。" },
+            { kind: "mine", title: "声源辨识 · 剔除 2 项干扰", prompt: "选出不属于老楼管道声的两项：", items: ["楼上拖鞋声", "窗外施工电钻", "302 铸铁立管", "走廊空腔回响"], ans: [0, 1], riftNote: "夹缝规则反转：再敲碎玻璃就要被算盘扣光工资了。" },
+            { kind: "audit", title: "损毁赔偿计算", prompt: "3 只玻璃杯 × 每只 8 元 = ？", placeholder: "输入数字", accept: ["24"], riftNote: "夹缝规则反转：小黑板已经写上你的工号了。" }
+          ]
+        },
+        mobanche: {
+          mechanic: "左右分流 / 排雷 / 巡检盯梢",
+          levels: [
+            { kind: "lane", title: "末节车厢盯梢 · 乘客引导", prompt: "站在末节车厢引导加班牛马前往【左侧前排坐席】（3 次）：", leftLabel: "← 前排空座", rightLabel: "→ 末排阴影座", target: 0, riftNote: "夹缝规则反转：末排座位只留给无影乘客。" },
+            { kind: "mine", title: "末节检票 · 挑出 2 张异常票", prompt: "选出需要拦截的两张车票：", items: ["当日夜班员工证", "印着明日凌晨的车票", "无持票人信息的白票", "常规月票卡"], ans: [1, 2], riftNote: "夹缝规则反转：末节车窗里多出十几双眼睛。" },
+            { kind: "patrol", title: "末节值守 · 稳控防晕", prompt: "扶稳扶手按住【强忍晕车】撑满进度条：", goal: 100, riftNote: "夹缝规则反转：晕车贴快失效了，世界赶紧毁灭吧。" }
+          ]
+        },
+        suanpan: {
+          mechanic: "账目勾稽 / 节拍卡点 / 排雷",
+          levels: [
+            { kind: "audit", title: "报销单差额核验", prompt: "报销总额 120 - 无发票 45 = ？", placeholder: "输入数字", accept: ["75"], riftNote: "夹缝规则反转：逾期复利按分钟滚动。" },
+            { kind: "rhythm", title: "铁算拨珠 · 节拍对账", prompt: "游标落入红框时点击【拨珠入账】3 次：", hitsNeed: 3, riftNote: "夹缝规则反转：算珠撞击声在夹缝里回荡。" },
+            { kind: "mine", title: "拆单稽查 · 选出 2 笔违规单", prompt: "挑出两笔需要驳回的报销单：", items: ["同日连开 4999 元餐饮", "正规机打增值税发票", "无部门主管签字白条", "银行回单金额一致"], ans: [0, 2], riftNote: "夹缝规则反转：嗒。和气生财，全部驳回。" }
+          ]
+        }
+      };
+
+      /* 5. 双面客服、茶水间论坛、占卜、小群数据 */
+      var CS_NORMAL = [
+        {
+          id: "CS-101", channel: "深夜电台热线（贞子值班）", user: "失眠程序员",
+          issue: "“昨晚两点收音机里有个很轻的女声让我早点睡，说完电脑蓝屏自动重启好了，但我有点发毛……”",
+          opts: [
+            { text: "【老贺话术】“您好，那是后台音频缓存自动清理触发的提示音，属于正常技术修复。”", reward: 20, cog: 10, reply: "老贺：漂亮，已按系统缓存提示音结案，对方彻底放心了。" },
+            { text: "【贞子话术】“那个……晚安……信号稳了就早点休息吧……别再熬夜了……”", reward: 22, cog: 12, reply: "贞子：太好了……对方说谢谢就去睡了……" },
+            { text: "【拆台玩笑】“可能是信号顺着网线爬过去了。”", reward: -8, cog: -10, reply: "老贺：祖宗！对方刚打来二次投诉，我又得写说明！" }
+          ]
+        },
+        {
+          id: "CS-102", channel: "街区物业投诉（老贺转接）", user: "夜市巡逻保安",
+          issue: "“凌晨一点拐角那个占卜小摊突然冒了一团白雾，一眨眼摊主骑着电驴没影了！”",
+          opts: [
+            { text: "【老贺话术】“舞台干冰视觉测试+地下通道正常撤离，备案编号已发您微信。”", reward: 25, cog: 10, reply: "老贺：保安队长信了，还夸我们撤场利索不占道。" },
+            { text: "【推诿敷衍】“你看花眼了吧，大晚上的哪有摊子。”", reward: -5, cog: -8, reply: "老贺：越否认越像真的，ACMA 最忌讳硬顶！" }
+          ]
+        }
+      ];
+
+      var CS_RIFT = [
+        {
+          id: "RIFT-07", channel: "夹缝内线（未署名转接）", user: "旧居民楼 404 门缝",
+          issue: "“电梯停在夹层时，门缝里递出一张盖着你工号的签收单，问我要不要收下这袋无名记忆。”",
+          opts: [
+            { text: "【转交美杜莎】核对当铺契约编号，无抵押单据一律拒签。", reward: 25, cog: 15, reply: "美杜莎：做得对，来路不明的死当品算在发件人头上。" },
+            { text: "【转交算盘】冻结跨层未报备流水并记异常预警。", reward: 22, cog: 18, reply: "算盘：嗒。和气生财，跨层黑件已拦截。" },
+            { text: "【好奇签收】先签个名字拆开看看。", reward: -10, cog: -25, reply: "工牌背面渗出一道红痕，认知边界发生震荡。" }
+          ]
+        }
+      ];
+
+      var FORUM_NORMAL = [
+        {
+          id: "fn_1", author: "@周五1730准点下班_07", title: "温馨提示：周五五点半后找账房，别找我",
+          body: "这周已经替外勤圆了三份《老旧水管热胀冷缩报告》，谁也别拦着我准点喝冰啤酒。", time: "15 分钟前",
+          comments: [
+            { nick: "@无发票一律驳回_11", text: "嗒。和气生财，上月烧烤摊手写发票已驳回。" },
+            { nick: "@午夜炉火不打烊_02", text: "好的呢，辛苦啦~ 不过把啤酒单夹在办公耗材里的时候怎么没想过今天？" }
+          ]
+        },
+        {
+          id: "fn_2", author: "@立规矩老古董_05", title: "后院旧器物陈列室已立新规：擅动一寸者自领罚单",
+          body: "凡入后院者，须依序登记、净手行礼，不得随意挪动青铜礼器方位。", time: "38 分钟前",
+          comments: [
+            { nick: "@三楼夜半弹珠_09", text: "可是最左边那个香炉歪了半毫米耶！我刚帮你对齐啦！" },
+            { nick: "@立规矩老古董_05", text: "……三更敲！！谁准你上手碰的！！" }
+          ]
+        }
+      ];
+
+      var FORUM_RIFT = [
+        {
+          id: "fr_1", author: "@深夜雪花屏_04", title: "别在 02:14 接听 B 座消防分机",
+          body: "那个……刚才听见分机里有人用我的声音报工号……不对，好像不是我……可是 2027 工牌明明锁在抽屉里……", time: "夹缝 02:14",
+          comments: [
+            { nick: "@无发票一律驳回_11", text: "嗒。和气生财，分机已物理断线，自己人账目已抹平。" },
+            { nick: "@死当契约不打折_03", text: "没按手印就不算契约，敢动我的人先问过当铺的价码。" }
+          ]
+        }
+      ];
+
+      var FORUM_SEED_POOL = {
+        normal: [
+          {
+            seedId: "ns_1", author: "@子时准点送达_01", title: "问一下大家说的网上冲浪是要去哪个海滩",
+            body: "我把防潮油纸伞和糯米袋都收拾好了，可是查地图周围没有海，需要坐末班车去吗。", time: "刚刚蹲到",
+            comments: [
+              { nick: "@午夜炉火不打烊_02", text: "好的呢，建议带上救生圈去网线里游两圈，真可爱~" },
+              { nick: "@末节车厢死鱼眼_10", text: "……我站末节车厢又不往海边开，晕车，想毁灭。" }
+            ]
+          },
+          {
+            seedId: "ns_2", author: "@医用绷带第43卷_06", title: "医用弹性绷带批发拼单有人一起吗",
+            body: "哈欠……出门前要缠一圈塑形，回来还得换新的，不然白雾又要散……", time: "刚刚蹲到",
+            comments: [
+              { nick: "@无发票一律驳回_11", text: "嗒。和气生财，自己人劳保耗材这笔我悄悄抹零了。" }
+            ]
+          },
+          {
+            seedId: "ns_3", author: "@末节车厢死鱼眼_10", title: "站在末节车厢看着一车加班牛马，好想世界赶紧毁灭",
+            body: "（隔着围巾闷声）我又不是司机，站在最后一节盯着人看还要跟着一路晕车，班味重得想吐……", time: "刚刚蹲到",
+            comments: [
+              { nick: "@子时准点送达_01", text: "生姜晕车贴放你抽屉第二格了。" }
+            ]
+          },
+          {
+            seedId: "ns_4", author: "@雨夜顺风电驴_08", title: "啧，刚改完机车排气声浪帅炸了，谁要兜风",
+            body: "顺便路过仓储室把那排排得跟灵堂似的旧瓶子顺手拨歪了两只，看着顺眼多了。", time: "刚刚蹲到",
+            comments: [
+              { nick: "@立规矩老古董_05", text: "阿涟！！那是前朝祭器不是你机车零件！！给我站住！！" }
+            ]
+          },
+          {
+            seedId: "ns_5", author: "@死当契约不打折_03", title: "古玩估价上调 30%，爱当不当",
+            body: "行情如此，少跟我讲交情。当然，如果是本部门自己人出事，另算。", time: "刚刚蹲到",
+            comments: [
+              { nick: "@周五1730准点下班_07", text: "收到收到，外人狠狠宰，自己人全靠美杜莎姐兜底。" }
+            ]
+          }
+        ],
+        rift: [
+          {
+            seedId: "rs_1", author: "@死当契约不打折_03", title: "当铺暗格多出一张 1998 年无名欠条",
+            body: "抵押物写着一段遗忘的姓名，敢把主意打到我们的人头上，逾期直接石化封存。", time: "夹缝刚浮现",
+            comments: [
+              { nick: "@无发票一律驳回_11", text: "嗒。和气生财，外人按复利算，自己人零息免单。" }
+            ]
+          },
+          {
+            seedId: "rs_2", author: "@深夜雪花屏_04", title: "第七天蓝屏前有人凑近说了一句我听到了",
+            body: "那个……壳里的无名遗言安静下来了……不对，后面还有人在吵……谢谢……真的谢谢……", time: "夹缝刚浮现",
+            comments: [
+              { nick: "@雨夜顺风电驴_08", text: "啧，谁敢顺网线爬过来找你麻烦，我第一个顺水洼过去掀翻他。" }
+            ]
+          },
+          {
+            seedId: "rs_3", author: "@末节车厢死鱼眼_10", title: "末节车厢车窗里映出两辆 ACMA 巡逻车，好烦好晕想毁灭",
+            body: "我站在最后一节盯着呢，他们敢上车我就把他们全甩进死角站台。", time: "夹缝刚浮现",
+            comments: [
+              { nick: "@周五1730准点下班_07", text: "稳住，老贺刚把巡逻单改成了《夜间防汛演练》，谁也动不了咱们。" }
+            ]
+          }
+        ]
+      };
+
+      var SHOP_ITEMS = [
+        { id: "antique", name: "前朝青铜小香炉", price: 35, desc: "阿努比斯心爱的老古董，摆正了能让他暂时消气。" },
+        { id: "amethyst", name: "稀有紫水晶发饰", price: 45, desc: "美杜莎当铺黑心高价收藏级矿物饰品。" },
+        { id: "beer", name: "周五冰镇大啤酒", price: 20, desc: "老贺 17:30 准点在灰色地带续命神器。" },
+        { id: "patch", name: "生姜强效晕车贴", price: 15, desc: "末节车厢乘务末班车专供，缓解晕车与班味。" },
+        { id: "marbles", name: "对称对齐玻璃弹珠盒", price: 18, desc: "三更敲强迫症专用，必须按颜色严格排齐。" },
+        { id: "walnut", name: "红木算盘核桃油", price: 30, desc: "给笑眯眯的守财奴算盘保养算珠。" }
+      ];
+
+      var FORTUNE_NORMAL = [
+        { title: "上签 · 顺风报销", body: "今日外勤一路绿灯，发票齐全秒过审。", coins: 15, cog: 10 },
+        { title: "中签 · 稳妥归档", body: "适合补齐双态证件照与牛皮纸性格便签。", coins: 5, cog: 15 },
+        { title: "小凶 · 算珠轻响", body: "今日少提加班补贴，谨防算盘笑眯眯查账。", coins: -5, cog: 5 }
+      ];
+
+      var FORTUNE_RIFT = [
+        { title: "血签 · 夹缝回响", body: "认知敏感度提升，但易引来 ACMA 侧目。", coins: 20, cog: -15 },
+        { title: "裂签 · 契约警示", body: "切勿替陌生来电代签任何未署名回执。", coins: -10, cog: -20 }
+      ];
+
+      var GROUP_CHATS = [
+        {
+          id: "grp_core5", name: "🏠 铁四角（超编五人版）",
+          desc: "原本是阿僵、艾尔莎、美杜莎、贞子四人的小群；把你拉进来凑成五个人后直接加括号。",
+          members: ["ajiang", "elsa", "medusa", "sadako"],
+          logs: [
+            { senderId: "elsa", text: "好的呢，把新来的拉进来了~ 懒得想新群名直接改《铁四角（超编五人版）》凑合用吧", time: "10:20" },
+            { senderId: "ajiang", text: "收到。虽然现在五个人，但铁的四角依然很硬。", time: "10:21" },
+            { senderId: "sadako", text: "欢迎加入……虽然群名有点草率……不对挺好的……大家人都很好的……", time: "10:25" }
+          ],
+          quickChips: ["感谢收留编外第五人！", "阿僵今天去网上冲浪了吗？", "最近查得严不严？"]
+        },
+        {
+          id: "grp_slack", name: "🍻 气死古神与灰色摸鱼群",
+          desc: "老贺、艾尔莎、阿努比斯、阿涟、三更敲的日常互克现场。",
+          members: ["hemingsi", "elsa", "anubis", "alian", "sangeng"],
+          logs: [
+            { senderId: "anubis", text: "后院礼器陈列已立新规：凡入内者须依序行礼，违者当场逐出。", time: "10:15" },
+            { senderId: "sangeng", text: "可是最边上那个铜鼎歪了半毫米呀！我刚帮你全推齐啦！", time: "10:16" },
+            { senderId: "anubis", text: "三更敲！！你那是推齐吗你把整个祭坛阵眼都推散了！！", time: "10:17" }
+          ],
+          quickChips: ["阿努比斯消消气！", "老贺快出来打圆场", "阿涟新改装的机车帅炸！"]
+        },
+        {
+          id: "grp_night", name: "📒 账房与末节车厢值守群",
+          desc: "笑眯眯的守财奴算盘坐镇，末班车在末节车厢晕着车厌世吐槽。",
+          members: ["suanpan", "mobanche", "zhenbianmeng"],
+          logs: [
+            { senderId: "suanpan", text: "嗒。和气生财，本月夜班耗材超标 12%，明日交明细哦。", time: "10:08" },
+            { senderId: "mobanche", text: "（扶着末节车厢栏杆）一车都是加班牛马，班味重得想让世界赶紧毁灭……我还晕车……", time: "10:09" }
+          ],
+          quickChips: ["算盘大人和气生财手下留情！", "给末班车递生姜晕车贴"]
+        }
+      ];
+
+      var DM_LOGS = {
+        hemingsi: [{ sender: "them", text: "小声点，只要别闹出大新闻，灰色路子我来替你圆，放心", time: "09:42" }],
+        medusa: [{ sender: "them", text: "有事说事，我这报价一向黑心不打折；不过自己人另算。", time: "09:18" }],
+        anubis: [{ sender: "them", text: "入内先看清门口立的规矩。若是来胡闹的，趁早退下。", time: "10:15" }],
+        zhenbianmeng: [{ sender: "them", text: "哈欠……刚缠好绷带，声音轻一点哦……", time: "09:05" }],
+        ajiang: [{ sender: "them", text: "我在。你要打电话吗，力气太大把手机拍坏了算谁的。", time: "08:50" }],
+        elsa: [{ sender: "them", text: "好的呢，找我有什么指教呀~ 希望不是来问那种让人无语的问题呢。", time: "09:30" }],
+        sadako: [{ sender: "them", text: "……你好……（面无表情盯着屏幕其实手心全是汗）", time: "09:55" }],
+        alian: [{ sender: "them", text: "啧，刚擦完机车头盔，帅炸了吧？有事直说别磨叽", time: "08:40" }],
+        sangeng: [{ sender: "them", text: "嘻嘻！你桌上的笔没和本子对齐哦，我帮你摆成直角啦！", time: "09:12" }],
+        mobanche: [{ sender: "them", text: "（站在末节车厢阴影里）刚送走一车加班牛马，班味太重了，好晕车，世界什么时候毁灭……", time: "08:33" }],
+        suanpan: [{ sender: "them", text: "嗒。和气生财，找我算账还是交发票呀？", time: "08:00" }]
+      };
+
+      var DM_QUICK_CHIPS = {
+        hemingsi: ["周五晚上喝一杯？", "刚才不小心出了点小失误"],
+        medusa: ["想典当件东西，能便宜点吗", "夸夸紫水晶发饰"],
+        anubis: ["不小心碰歪了你的老古董", "今天规矩立得真气派"],
+        zhenbianmeng: ["求一缕安神雾", "帮我递卷医用绷带？"],
+        ajiang: ["一起去网上冲浪吗？", "子时准点跑腿"],
+        elsa: ["听说阿努比斯又被你气炸了", "帮我算一卦"],
+        sadako: ["晚安，我听到了", "外卖帮你拍板好了"],
+        alian: ["搭个顺风机车？", "阿努比斯又立新规了"],
+        sangeng: ["这排弹珠好像没对齐", "去惹阿努比斯玩吗"],
+        mobanche: ["递一片生姜晕车贴", "末节车厢今天人多吗"],
+        suanpan: ["和气生财，报销能抹零吗？", "送你一瓶核桃油"]
+      };
+
+      /* 6. 双态独立照片与灰底 Default Avatar SVG 兜底 */
+      function renderGrayDefaultSvg(topText, bottomText) {
+        return '<svg viewBox="0 0 80 100" class="w-full h-full block" style="background:#e5e7eb;">' +
+          '<rect width="80" height="100" fill="#e5e7eb"/>' +
+          '<circle cx="40" cy="36" r="14" fill="#9ca3af"/>' +
+          '<path d="M16 92 C16 66, 64 66, 64 92 Z" fill="#9ca3af"/>' +
+          (topText ? '<text x="40" y="13" text-anchor="middle" font-size="7.5" fill="#4b5563" font-family="JetBrains Mono, monospace">' + safeHtml(topText) + '</text>' : '') +
+          '<text x="40" y="96" text-anchor="middle" font-size="8.5" fill="#374151" font-family="Noto Serif SC, serif">' + safeHtml(bottomText || "默认灰头像") + '</text>' +
+        '</svg>';
+      }
+
+      function renderEmployeeAvatar(emp) {
+        var mode = window.appState.isRift ? "rift" : "normal";
+        var isLockedGray = emp.noNormalPhoto && mode === "normal";
+        var uploaded = (window.appState.headshots[mode] || {})[emp.id];
+        var fallback = renderGrayDefaultSvg(isLockedGray ? "GRAY LOCK" : (mode === "rift" ? "RIFT" : "DEFAULT"), isLockedGray ? "默认灰头像" : emp.name);
+        if (!isLockedGray && uploaded) {
+          return '<img src="' + safeHtml(uploaded) + '" alt="' + safeHtml(emp.name) + '" class="w-full h-full object-cover" onerror="this.outerHTML=\'' + fallback.replace(/'/g, "\\'") + '\'" />';
+        }
+        return fallback;
+      }
+
+      /* 7. 表/里模式切换（ACMA 双斜纹交叉警戒线 + 红闪过场） */
+      window.toggleWorldMode = function () {
+        var cordon = document.getElementById("cordon-transition");
+        var sub = document.getElementById("cordon-subtext");
+        var nextIsRift = !window.appState.isRift;
+        if (sub) sub.textContent = nextIsRift ? "正在解除常规伪装 · 载入夹缝密档与里层口癖…" : "正在收束异常认知 · 恢复常规 OA 视图…";
+        cordon.classList.add("active");
+
+        setTimeout(function () {
+          window.appState.isRift = nextIsRift;
+          document.body.classList.toggle("rift-mode", nextIsRift);
+          syncModeLabels();
+          renderRosterGrid();
+        window.toggleRosterSearchClear();
+          renderTrainingArena();
+          renderCsTicket();
+          renderForumPosts();
+          renderCommPreviewList();
+          if (document.getElementById("dossier-backdrop").classList.contains("open") && window.appState.activeDossierId) {
+            openDossierModal(window.appState.activeDossierId, window.appState.isEditingDossier);
+          }
+          if (document.getElementById("badge-backdrop").classList.contains("open")) {
+            renderBadgePreview();
+          }
+          if (document.getElementById("dm-backdrop").classList.contains("open")) {
+            renderDmConversations();
+            renderActiveChatRoom();
+          }
+        }, 280);
+
+        setTimeout(function () {
+          cordon.classList.remove("active");
+          showToast(nextIsRift ? "ACMA 校验通过：已切入夹缝终端模式。" : "ACMA 校验通过：已切回常规办公模式。");
+        }, 700);
+      };
+
+      function syncModeLabels() {
+        var isRift = window.appState.isRift;
+        document.getElementById("header-mode-stamp").textContent = isRift ? "夹缝终端模式 · 密档解封" : "常规办公模式 · 行政台账";
+        document.getElementById("world-toggle-btn").textContent = isRift ? "🌓 切回常规办公模式" : "🌓 切至夹缝终端模式";
+        document.getElementById("stat-coin-label").textContent = isRift ? "香火钱" : "绩效分";
+        document.getElementById("stat-cog-label").textContent = isRift ? "认知值" : "口碑值";
+        document.getElementById("header-subtitle").textContent = isRift
+          ? "非授权频段已接入 · 怪谈真容、全员护短里层性格、当铺契约与双态档案已解封"
+          : "再就业巷办事处 · 常规员工名录、双态可编辑性格口癖、2027 电子工牌与茶水间通讯";
+        document.getElementById("roster-mode-tip").textContent = isRift
+          ? "夹缝终端模式：已解锁全员怪谈真容与里层「性格 / 口癖」（含算盘、阿努比斯）"
+          : "常规办公模式：仅算盘、阿努比斯固定默认灰头像；点开卡片可分开修改表/里「性格 / 口癖」";
+        document.getElementById("training-stamp").textContent = isRift ? "夹缝异常实训 · 规则反转" : "岗位技能实训 · 11 人 × 3 关 = 33 关";
+        document.getElementById("cs-stamp").textContent = isRift ? "夹缝跨层热线 · 异闻拒签台" : "常规客服工单 · 贞子 & 老贺联合值班";
+        document.getElementById("forum-stamp").textContent = isRift ? "夹缝异闻频道 · 匿名可认版" : "常规办公频道 · 匿名茶水间";
+        document.getElementById("div-stamp").textContent = isRift ? "夹缝反噬签筒 · 因果测算" : "日常香薰与运势测算";
+        syncAiBadge();
+      }
+
+      /* 8. 导航与员工花名册 */
+      window.switchTab = function (tab) {
+        ["roster", "training", "comm", "forum", "exchange"].forEach(function (t) {
+          document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
+        });
+        document.querySelectorAll("nav button[data-tab]").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-tab") === tab);
+        });
+        if (tab === "roster") renderRosterGrid();
+        if (tab === "training") renderTrainingArena();
+        if (tab === "comm") { renderCommPreviewList(); renderCsTicket(); }
+        if (tab === "forum") renderForumPosts();
+        if (tab === "exchange") renderShopAndBag();
+      };
+
+      window.filterDept = function (dept) {
+        window.appState.deptFilter = dept;
+        document.querySelectorAll("button[data-dept]").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-dept") === dept);
+        });
+        renderRosterGrid();
+      };
+
+      function renderRosterGrid() {
+        document.getElementById("emp-count-all").textContent = String(EMPLOYEES.length);
+        var kw = (document.getElementById("roster-search").value || "").trim().toLowerCase();
+        var dept = window.appState.deptFilter;
+        var isRift = window.appState.isRift;
+
+        var list = EMPLOYEES.filter(function (emp) {
+          if (dept !== "ALL" && emp.dept !== dept) return false;
+          if (!kw) return true;
+          var persona = isRift ? (emp.pPersona || "") : (emp.nPersona || "");
+          return (emp.name + emp.no + emp.dept + (isRift ? emp.pRole : emp.nRole) + persona).toLowerCase().indexOf(kw) !== -1;
+        });
+
+        document.getElementById("roster-grid").innerHTML = list.map(function (emp) {
+          var isGrayLock = emp.noNormalPhoto && !isRift;
+          var roleText = isRift ? emp.pRole : emp.nRole;
+          var personaSnippet = isRift ? (emp.pPersona || "") : (emp.nPersona || "");
+          var uploadAction = isGrayLock
+            ? '<span class="text-[10px] font-mono-code" style="color:var(--text-muted);">DEFAULT GRAY</span>'
+            : '<label class="text-[10.5px] cursor-pointer px-2 py-0.5 rounded border" style="border-color:var(--line); background:var(--bg-paper);" onclick="event.stopPropagation()">📷 ' + (isRift ? "传怪谈照" : "传大头照") + '<input type="file" accept="image/*" class="hidden" onchange="uploadHeadshot(event,\'' + emp.id + '\')" /></label>';
+
+          return '<div class="kraft-card p-2.5 flex flex-col items-center text-center cursor-pointer" onclick="openDossierModal(\'' + emp.id + '\', false)">' +
+            '<div class="w-full flex items-center justify-between gap-1 mb-1.5">' +
+              '<span class="text-[9.5px] font-mono-code" style="color:var(--text-muted);">' + safeHtml(emp.no) + '</span>' +
+              '<span class="id-checker-strip w-9 h-1.5 rounded-[1px] opacity-80"></span>' +
+            '</div>' +
+            '<div class="w-full aspect-[4/5] rounded overflow-hidden border mb-2" style="border-color:var(--line-strong); background:var(--bg-paper);">' +
+              renderEmployeeAvatar(emp) +
+            '</div>' +
+            '<div class="font-serif-sc text-sm font-bold truncate w-full">' + safeHtml(emp.name) + '</div>' +
+            '<div class="text-[10.5px] truncate w-full mt-0.5" style="color:var(--text-muted);">' + safeHtml(roleText) + '</div>' +
+            '<div class="text-[10px] truncate w-full mt-0.5 px-1" style="color:var(--accent);">' + safeHtml(personaSnippet.slice(0, 18)) + '…</div>' +
+            '<div class="mt-2">' + uploadAction + '</div>' +
+          '</div>';
+        }).join("");
+      }
+
+      window.uploadHeadshot = function (e, empId) {
+        if (e && e.stopPropagation) e.stopPropagation();
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        var mode = window.appState.isRift ? "rift" : "normal";
+        readImageFile(file, function (url) {
+          if (!url) return;
+          window.appState.headshots[mode][empId] = url;
+          persistState();
+          renderRosterGrid();
+          if (document.getElementById("dossier-backdrop").classList.contains("open") && window.appState.activeDossierId === empId) {
+            openDossierModal(empId, window.appState.isEditingDossier);
+          }
+          showToast((mode === "rift" ? "夹缝" : "常规") + "证件照已更新并保存。");
+        });
+      };
+
+      window.uploadConceptSheet = function (e, empId) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        var mode = window.appState.isRift ? "rift" : "normal";
+        readImageFile(file, function (url) {
+          if (!url) return;
+          window.appState.conceptArts[mode][empId] = url;
+          persistState();
+          openDossierModal(empId, window.appState.isEditingDossier);
+          showToast((mode === "rift" ? "夹缝" : "常规") + "设定图已归档。");
+        });
+      };
+
+      /* 9. 牛皮纸员工档案夹（支持直接编辑「性格 / 口癖」并实时同步聊天） */
+      window.openDossierModal = function (empId, editMode) {
+        var emp = EMPLOYEES.find(function (x) { return x.id === empId; });
+        if (!emp) return;
+        window.appState.activeDossierId = empId;
+        window.appState.isEditingDossier = !!editMode;
+        var isRift = window.appState.isRift;
+        var mode = isRift ? "rift" : "normal";
+
+        document.getElementById("dossier-tab-title").textContent = isRift
+          ? "RIFT DOSSIER // 2027 夹缝怪谈档案"
+          : "PERSONNEL DOSSIER // 2027 常规人事档案";
+
+        var sheetUrl = (window.appState.conceptArts[mode] || {})[emp.id];
+        var sheetFallback = renderGrayDefaultSvg(isRift ? "RIFT SHEET" : "NORMAL SHEET", emp.name + (isRift ? "怪谈设定槽" : "常规着装槽"));
+        var notesArr = isRift ? (emp.pNotes || []) : (emp.nNotes || []);
+        var curPersona = isRift ? (emp.pPersona || "") : (emp.nPersona || "");
+
+        var body = document.getElementById("dossier-body");
+        if (!editMode) {
+          var notesHtml = notesArr.map(function (n) { return '<div class="sticky-note">' + safeHtml(n) + '</div>'; }).join("");
+          var infoRows = isRift
+            ? '<div class="grid grid-cols-2 gap-2">' +
+                '<div class="paper-inset p-2"><span style="color:var(--vermilion);">夹缝职位</span><div class="font-medium mt-0.5">' + safeHtml(emp.pRole) + '</div></div>' +
+                '<div class="paper-inset p-2"><span style="color:var(--vermilion);">原初与套壳</span><div class="font-medium mt-0.5">' + safeHtml(emp.pOrigin) + '</div></div>' +
+              '</div>' +
+              '<div class="paper-inset p-2 border" style="border-color:var(--accent);"><span class="font-bold" style="color:var(--vermilion);">🗣️ 夹缝性格 / 口癖（聊天第一优先级）：</span><div class="mt-0.5">' + safeHtml(curPersona) + '</div></div>' +
+              '<div class="paper-inset p-2"><span style="color:var(--vermilion);">夹缝穿搭与形态：</span>' + safeHtml(emp.pOutfit) + '</div>' +
+              '<div class="paper-inset p-2"><span style="color:var(--vermilion);">核心能力：</span>' + safeHtml(emp.pAbility) + '</div>' +
+              '<div class="paper-inset p-2"><span style="color:var(--vermilion);">合规边界与禁忌：</span>' + safeHtml(emp.pLimits) + '</div>'
+            : '<div class="grid grid-cols-2 gap-2">' +
+                '<div class="paper-inset p-2"><span style="color:var(--text-muted);">常规岗位</span><div class="font-medium mt-0.5">' + safeHtml(emp.nRole) + '</div></div>' +
+                '<div class="paper-inset p-2"><span style="color:var(--text-muted);">登记工龄</span><div class="font-medium mt-0.5">' + safeHtml(emp.nTenure) + '</div></div>' +
+              '</div>' +
+              '<div class="paper-inset p-2 border" style="border-color:var(--accent);"><span class="font-bold" style="color:var(--accent);">🗣️ 常规性格 / 口癖（聊天第一优先级）：</span><div class="mt-0.5">' + safeHtml(curPersona) + '</div></div>' +
+              '<div class="paper-inset p-2"><span style="color:var(--text-muted);">岗位职责：</span>' + safeHtml(emp.nSummary) + '</div>' +
+              '<div class="paper-inset p-2"><span style="color:var(--text-muted);">日常着装规范：</span>' + safeHtml(emp.nOutfit) + '</div>';
+
+          body.innerHTML =
+            '<div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5 pb-3.5 mb-3.5 border-b" style="border-color:var(--line-strong);">' +
+              '<div class="sm:col-span-4 space-y-2">' +
+                '<div class="paper-sheet p-1.5">' +
+                  '<div class="aspect-[4/5] rounded overflow-hidden border" style="border-color:var(--line);">' + renderEmployeeAvatar(emp) + '</div>' +
+                  '<div class="flex justify-between items-center mt-1.5 text-[10px]">' +
+                    '<span class="font-mono-code" style="color:var(--text-muted);">' + (isRift ? "夹缝证照" : "常规证照") + '</span>' +
+                    (!(emp.noNormalPhoto && !isRift) ? '<label class="underline cursor-pointer" style="color:var(--accent);">替换<input type="file" accept="image/*" class="hidden" onchange="uploadHeadshot(event,\'' + emp.id + '\')" /></label>' : '<span style="color:var(--text-muted);">锁定灰像</span>') +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="sm:col-span-8 paper-sheet p-3.5 space-y-2 text-xs">' +
+                '<div class="flex items-start justify-between gap-2">' +
+                  '<div>' +
+                    '<div class="font-mono-code text-[10px]" style="color:var(--accent);">' + safeHtml(emp.no) + ' // ' + safeHtml(emp.dept) + '</div>' +
+                    '<h2 class="font-serif-sc text-lg font-bold">' + safeHtml(emp.name) + '</h2>' +
+                  '</div>' +
+                  '<div class="flex gap-1.5">' +
+                    '<button type="button" class="btn-fine text-xs py-1 px-2" onclick="closeModalById(\'dossier-backdrop\'); openDmWithEmp(\'' + emp.id + '\')">私信</button>' +
+                    '<button type="button" class="btn-accent text-xs py-1 px-2" onclick="openDossierModal(\'' + emp.id + '\', true)">编辑性格/档案</button>' +
+                    (emp.isCustom ? '<button type="button" class="btn-fine text-xs py-1 px-2" style="color:var(--vermilion);" onclick="deleteCustomEmployee(\'' + emp.id + '\')">注销</button>' : '') +
+                  '</div>' +
+                '</div>' +
+                infoRows +
+              '</div>' +
+            '</div>' +
+            '<div class="space-y-3 text-xs">' +
+              '<div class="space-y-1.5"><div style="color:var(--text-muted);">' + (isRift ? "夹缝八卦与批注便签" : "行政考勤与便签") + '</div>' + (notesHtml || '<div class="paper-inset p-2">暂无便签</div>') + '</div>' +
+              '<div class="paper-sheet p-3">' +
+                '<div class="flex justify-between items-center mb-2">' +
+                  '<span style="color:var(--text-muted);">' + (isRift ? "夹缝怪谈穿搭设定图槽位" : "常规着装设定图槽位") + '</span>' +
+                  '<label class="btn-fine text-[11px] py-0.5 px-2 cursor-pointer">📎 上传设定图<input type="file" accept="image/*" class="hidden" onchange="uploadConceptSheet(event,\'' + emp.id + '\')" /></label>' +
+                '</div>' +
+                (sheetUrl
+                  ? '<img src="' + safeHtml(sheetUrl) + '" class="w-full max-h-60 object-contain rounded border" style="border-color:var(--line);" onerror="this.outerHTML=\'' + sheetFallback.replace(/'/g, "\\'") + '\'" />'
+                  : '<div class="w-full h-36 rounded overflow-hidden border" style="border-color:var(--line);">' + sheetFallback + '</div>') +
+              '</div>' +
+            '</div>';
+        } else {
+          var editNoteInputs = notesArr.map(function (n) {
+            return '<div class="flex gap-1.5"><input class="dossier-note-inp" value="' + safeHtml(n) + '" /><button type="button" class="btn-fine text-xs px-2 shrink-0" onclick="this.parentElement.remove()">删</button></div>';
+          }).join("");
+
+          body.innerHTML =
+            '<div class="flex justify-between items-center border-b pb-2.5 mb-3" style="border-color:var(--line-strong);">' +
+              '<h2 class="font-serif-sc text-base font-bold">编辑' + (isRift ? "夹缝密档" : "常规档案") + ' · ' + safeHtml(emp.name) + '（保存后聊天与论坛优先按新性格说话）</h2>' +
+              '<button type="button" class="btn-fine text-xs" onclick="openDossierModal(\'' + emp.id + '\', false)">取消</button>' +
+            '</div>' +
+            '<div class="space-y-2.5 text-xs">' +
+              '<div>' +
+                '<label class="block font-bold mb-1" style="color:var(--accent);">🗣️ ' + (isRift ? "夹缝态" : "常规态") + '「性格 / 口癖」（聊天与论坛第一优先级依据）：</label>' +
+                '<textarea id="ed-persona" rows="3" placeholder="填写该形态下的说话语气、口头禅、反差性格与护短表现…">' + safeHtml(curPersona) + '</textarea>' +
+              '</div>' +
+              (isRift
+                ? '<div class="grid grid-cols-2 gap-2"><input id="ed-role" value="' + safeHtml(emp.pRole) + '" /><input id="ed-origin" value="' + safeHtml(emp.pOrigin) + '" /></div>' +
+                  '<textarea id="ed-outfit" rows="2">' + safeHtml(emp.pOutfit) + '</textarea>' +
+                  '<input id="ed-ability" value="' + safeHtml(emp.pAbility) + '" />'
+                : '<div class="grid grid-cols-2 gap-2"><input id="ed-role" value="' + safeHtml(emp.nRole) + '" /><input id="ed-tenure" value="' + safeHtml(emp.nTenure) + '" /></div>' +
+                  '<textarea id="ed-summary" rows="2">' + safeHtml(emp.nSummary) + '</textarea>' +
+                  '<input id="ed-outfit" value="' + safeHtml(emp.nOutfit) + '" />'
+              ) +
+              '<div><div class="flex justify-between items-center mb-1"><span>便签条（可写入最新状态或梗）</span><button type="button" class="btn-fine text-[11px] py-0.5 px-2" onclick="appendDossierNote()">➕ 新增便签</button></div><div id="ed-notes-wrap" class="space-y-1.5">' + editNoteInputs + '</div></div>' +
+            '</div>' +
+            '<div class="flex justify-end gap-2 mt-3.5"><button type="button" class="btn-accent" onclick="saveDossierModal(\'' + emp.id + '\')">保存性格与档案并同步聊天</button></div>';
+        }
+        document.getElementById("dossier-backdrop").classList.add("open");
+      };
+
+      window.appendDossierNote = function () {
+        var w = document.getElementById("ed-notes-wrap");
+        var d = document.createElement("div");
+        d.className = "flex gap-1.5";
+        d.innerHTML = '<input class="dossier-note-inp" placeholder="输入便签内容…" /><button type="button" class="btn-fine text-xs px-2 shrink-0" onclick="this.parentElement.remove()">删</button>';
+        w.appendChild(d);
+      };
+
+      window.saveDossierModal = function (empId) {
+        var emp = EMPLOYEES.find(function (x) { return x.id === empId; });
+        if (!emp) return;
+        var isRift = window.appState.isRift;
+        var notes = [];
+        document.querySelectorAll(".dossier-note-inp").forEach(function (el) { if (el.value.trim()) notes.push(el.value.trim()); });
+        var newPersona = (document.getElementById("ed-persona").value || "").trim();
+        if (isRift) {
+          if (newPersona) emp.pPersona = newPersona;
+          emp.pRole = document.getElementById("ed-role").value.trim() || emp.pRole;
+          emp.pOrigin = document.getElementById("ed-origin").value.trim() || emp.pOrigin;
+          emp.pOutfit = document.getElementById("ed-outfit").value.trim();
+          emp.pAbility = document.getElementById("ed-ability").value.trim() || emp.pAbility;
+          emp.pNotes = notes;
+        } else {
+          if (newPersona) emp.nPersona = newPersona;
+          emp.nRole = document.getElementById("ed-role").value.trim() || emp.nRole;
+          emp.nTenure = document.getElementById("ed-tenure").value.trim() || emp.nTenure;
+          emp.nSummary = document.getElementById("ed-summary").value.trim() || emp.nSummary;
+          emp.nOutfit = document.getElementById("ed-outfit").value.trim();
+          emp.nNotes = notes;
+        }
+        window.appState.lastModifiedEmpId = empId;
+        persistState();
+        renderRosterGrid();
+        openDossierModal(empId, false);
+        showToast("已保存「" + emp.name + "」的最新性格与档案，聊天和论坛已实时同步！");
+      };
+
+      /* 10. 33 关非答题交互实训中心 */
+      var _rhythmTimer = null;
+      var _patrolTimer = null;
+      function startTrainingLoop() {
+        clearInterval(_rhythmTimer);
+        _rhythmTimer = setInterval(function () {
+          var st = window.appState;
+          var speed = st.isRift ? 4.5 : 3.2;
+          st.rhythmPos += st.rhythmDir * speed;
+          if (st.rhythmPos >= 96) { st.rhythmPos = 96; st.rhythmDir = -1; }
+          if (st.rhythmPos <= 0) { st.rhythmPos = 0; st.rhythmDir = 1; }
+          var c = document.getElementById("rhythm-cursor-el");
+          if (c) c.style.left = st.rhythmPos + "%";
+          if (st.timeLeft > 0 && !document.getElementById("tab-training").classList.contains("hidden")) {
+            st.timeLeft = Math.max(0, +(st.timeLeft - 0.1).toFixed(1));
+            var tEl = document.getElementById("training-timer");
+            if (tEl) tEl.textContent = "⏱ " + Math.ceil(st.timeLeft) + "s";
+            if (st.timeLeft === 0) applyRoundFail("实训超时");
+          }
+        }, 100);
+      }
+
+      function resetRound() {
+        var st = window.appState;
+        st.errorsInRound = 0; st.timeLeft = 30; st.laneProgress = 0;
+        st.rhythmHits = 0; st.packLoad = 0; st.patrolHold = 0; st.patrolSafe = true;
+        st.selectedMineIndices = []; st.auditAnswer = "";
+      }
+
+      window.selectTrainingEmp = function (id) { window.appState.activeGameId = id; resetRound(); renderTrainingArena(); };
+      window.selectTrainingLevel = function (lv) { window.appState.activeGameLevel = lv; resetRound(); renderTrainingArena(); };
+
+      function renderTrainingArena() {
+        var st = window.appState;
+        document.getElementById("cleared-count").textContent = String(Object.keys(st.clearedLevels).length);
+        var maxErr = st.isRift ? 1 : 2;
+        document.getElementById("training-err").textContent = "容错 " + Math.max(0, maxErr - st.errorsInRound) + "/" + maxErr;
+
+        document.getElementById("training-emp-tabs").innerHTML = EMPLOYEES.map(function (emp) {
+          var cnt = [0, 1, 2].filter(function (lv) { return st.clearedLevels[emp.id + "_" + lv]; }).length;
+          return '<button type="button" class="btn-fine text-xs ' + (emp.id === st.activeGameId ? "active" : "") + '" onclick="selectTrainingEmp(\'' + emp.id + '\')">' + safeHtml(emp.name) + ' (' + cnt + '/3)</button>';
+        }).join("");
+        [0, 1, 2].forEach(function (lv) { document.getElementById("lvl-btn-" + lv).classList.toggle("active", st.activeGameLevel === lv); });
+
+        var emp = EMPLOYEES.find(function (x) { return x.id === st.activeGameId; }) || EMPLOYEES[0];
+        var bank = TRAINING_BANK[emp.id] || TRAINING_BANK.ajiang;
+        var lv = st.activeGameLevel;
+        var q = bank.levels[lv] || bank.levels[0];
+        var grade = st.grades[emp.id + "_" + lv] || "";
+        var ui = "";
+
+        if (q.kind === "lane") {
+          ui =
+            '<div class="mb-2.5 text-xs">分流进度：<strong>' + st.laneProgress + ' / 3</strong>（支持键盘 ← / → 或点击下方按钮）</div>' +
+            '<div class="flex gap-2">' +
+              '<button type="button" class="btn-accent flex-1 py-2.5 text-xs" onclick="flickLane(0)">' + safeHtml(q.leftLabel) + '</button>' +
+              '<button type="button" class="btn-fine flex-1 py-2.5 text-xs" onclick="flickLane(1)">' + safeHtml(q.rightLabel) + '</button>' +
+            '</div>';
+        } else if (q.kind === "rhythm") {
+          ui =
+            '<div class="rhythm-track mb-2.5"><div class="rhythm-zone"></div><div id="rhythm-cursor-el" class="rhythm-cursor" style="left:' + st.rhythmPos + '%"></div></div>' +
+            '<div class="flex items-center justify-between">' +
+              '<span class="text-xs">节拍命中：<strong>' + st.rhythmHits + ' / ' + (q.hitsNeed || 3) + '</strong></span>' +
+              '<button type="button" class="btn-accent text-xs px-5 py-2" onclick="tapRhythm()">🎯 立即卡点</button>' +
+            '</div>';
+        } else if (q.kind === "pack") {
+          ui =
+            '<div class="mb-2 text-xs">当前装填：<strong>' + st.packLoad + '</strong> / 目标 ' + (q.targetLoad || 60) + '（≥100 爆仓）</div>' +
+            '<div class="w-full h-3 rounded border overflow-hidden mb-2.5" style="border-color:var(--line-strong);background:var(--bg-paper);">' +
+              '<div style="height:100%;width:' + Math.min(100, st.packLoad) + '%;background:' + (st.packLoad > 85 ? "var(--vermilion)" : "var(--accent)") + ';transition:width .2s;"></div>' +
+            '</div>' +
+            '<div class="flex flex-wrap gap-2">' +
+              '<button type="button" class="btn-fine text-xs" onclick="addPack(15)">+15 单位</button>' +
+              '<button type="button" class="btn-fine text-xs" onclick="addPack(30)">+30 单位</button>' +
+              '<button type="button" class="btn-accent text-xs" onclick="submitPack()">提交配比</button>' +
+              '<button type="button" class="btn-fine text-xs" onclick="resetPack()">清空</button>' +
+            '</div>';
+        } else if (q.kind === "patrol") {
+          ui =
+            '<div class="flex justify-between text-xs mb-2">' +
+              '<span>稳控进度：<strong>' + st.patrolHold + '%</strong></span>' +
+              '<span style="color:' + (st.patrolSafe ? "var(--accent)" : "var(--vermilion)") + ';">' + (st.patrolSafe ? "🟢 巡检安全（按住推进）" : "🔴 红灯警报！立刻松手") + '</span>' +
+            '</div>' +
+            '<div class="w-full h-3 rounded border overflow-hidden mb-2.5" style="border-color:var(--line-strong);background:var(--bg-paper);">' +
+              '<div style="height:100%;width:' + st.patrolHold + '%;background:var(--accent);transition:width .15s;"></div>' +
+            '</div>' +
+            '<button type="button" class="btn-accent w-full py-2.5 text-xs" onmousedown="startPatrol()" onmouseup="stopPatrol()" onmouseleave="stopPatrol()" ontouchstart="event.preventDefault();startPatrol()" ontouchend="stopPatrol()">按住稳住操作</button>';
+        } else if (q.kind === "mine") {
+          ui =
+            '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-2.5">' +
+              q.items.map(function (it, idx) {
+                var sel = st.selectedMineIndices.indexOf(idx) !== -1;
+                return '<div class="mine-chip ' + (sel ? "selected" : "") + '" onclick="toggleMine(' + idx + ')">' + (sel ? "☑ " : "☐ ") + safeHtml(it) + '</div>';
+              }).join("") +
+            '</div>' +
+            '<button type="button" class="btn-accent text-xs" onclick="submitMine()">提交排雷校验</button>';
+        } else {
+          ui =
+            '<div class="flex flex-col sm:flex-row gap-2">' +
+              '<input id="audit-inp" value="' + safeHtml(st.auditAnswer) + '" placeholder="' + safeHtml(q.placeholder) + '" onkeydown="if(event.key===\'Enter\') submitAudit()" />' +
+              '<button type="button" class="btn-accent text-xs whitespace-nowrap" onclick="submitAudit()">核对入账</button>' +
+            '</div>';
+        }
+
+        document.getElementById("training-arena").innerHTML =
+          '<div class="flex flex-wrap justify-between items-center gap-2 mb-2">' +
+            '<div><span class="font-serif-sc text-sm font-bold">' + safeHtml(emp.name) + ' · ' + safeHtml(q.title) + '</span><span class="meta-chip ml-2">' + safeHtml(bank.mechanic) + '</span></div>' +
+            '<span class="meta-chip">' + (grade ? ("历史评级 " + grade) : "通关 +20") + '</span>' +
+          '</div>' +
+          '<p class="text-xs mb-3">' + safeHtml(q.prompt) + '</p>' +
+          ui +
+          (st.isRift ? '<div class="text-[11px] mt-3 pt-2 border-t" style="border-color:var(--line); color:var(--vermilion);">' + safeHtml(q.riftNote) + '</div>' : '');
+      }
+
+      function applyRoundFail(reason) {
+        var st = window.appState;
+        st.errorsInRound += 1;
+        var maxErr = st.isRift ? 1 : 2;
+        st.cognition = Math.max(0, st.cognition - (st.isRift ? 15 : 8));
+        if (st.errorsInRound >= maxErr) {
+          st.coins = Math.max(0, st.coins - 10);
+          resetRound();
+          showToast(reason + " · 容错耗尽触发扣分 (-10)，关卡重置。");
+        } else {
+          showToast(reason + " · 剩余容错 " + (maxErr - st.errorsInRound) + " 次。");
+        }
+        updateEconomyUi(); persistState(); renderTrainingArena();
+      }
+
+      function applyRoundWin() {
+        var st = window.appState;
+        var key = st.activeGameId + "_" + st.activeGameLevel;
+        var grade = st.timeLeft >= 18 && st.errorsInRound === 0 ? "S" : (st.errorsInRound === 0 ? "A" : "B");
+        st.grades[key] = grade;
+        if (!st.clearedLevels[key]) {
+          st.clearedLevels[key] = true;
+          st.coins += grade === "S" ? 30 : 20;
+          st.cognition += st.isRift ? 15 : 25;
+        } else {
+          st.coins += 5;
+        }
+        resetRound();
+        updateEconomyUi(); persistState(); renderTrainingArena();
+        showToast("实训通关 [" + grade + "] · 奖励已入账。");
+      }
+
+      window.flickLane = function (dir) {
+        var target = window.appState.isRift ? 1 : 0;
+        if (dir === target) {
+          window.appState.laneProgress += 1;
+          if (window.appState.laneProgress >= 3) applyRoundWin(); else renderTrainingArena();
+        } else applyRoundFail("分流方向错误");
+      };
+      window.tapRhythm = function () {
+        var st = window.appState;
+        var q = (TRAINING_BANK[st.activeGameId] || TRAINING_BANK.ajiang).levels[st.activeGameLevel];
+        if (st.rhythmPos >= 36 && st.rhythmPos <= 64) {
+          st.rhythmHits += 1;
+          if (st.rhythmHits >= (q.hitsNeed || 3)) applyRoundWin(); else renderTrainingArena();
+        } else applyRoundFail("未卡中节拍红框");
+      };
+      window.addPack = function (v) {
+        window.appState.packLoad += v;
+        if (window.appState.packLoad >= 100) applyRoundFail("配比超载爆仓"); else renderTrainingArena();
+      };
+      window.resetPack = function () { window.appState.packLoad = 0; renderTrainingArena(); };
+      window.submitPack = function () {
+        var st = window.appState;
+        var q = (TRAINING_BANK[st.activeGameId] || TRAINING_BANK.ajiang).levels[st.activeGameLevel];
+        if (Math.abs(st.packLoad - (q.targetLoad || 60)) <= 10) applyRoundWin(); else applyRoundFail("配比偏差过大");
+      };
+      window.startPatrol = function () {
+        stopPatrol();
+        _patrolTimer = setInterval(function () {
+          var st = window.appState;
+          if (Math.random() < (st.isRift ? 0.25 : 0.15)) st.patrolSafe = !st.patrolSafe;
+          if (!st.patrolSafe) { stopPatrol(); applyRoundFail("红灯警报期未松手"); return; }
+          st.patrolHold = Math.min(100, st.patrolHold + 18);
+          if (st.patrolHold >= 100) { stopPatrol(); applyRoundWin(); } else renderTrainingArena();
+        }, 220);
+      };
+      window.stopPatrol = function () { clearInterval(_patrolTimer); };
+      window.toggleMine = function (idx) {
+        var arr = window.appState.selectedMineIndices;
+        var pos = arr.indexOf(idx);
+        if (pos === -1) arr.push(idx); else arr.splice(pos, 1);
+        renderTrainingArena();
+      };
+      window.submitMine = function () {
+        var st = window.appState;
+        var q = (TRAINING_BANK[st.activeGameId] || TRAINING_BANK.ajiang).levels[st.activeGameLevel];
+        if (st.selectedMineIndices.slice().sort().join(",") === (q.ans || []).slice().sort().join(",")) applyRoundWin();
+        else applyRoundFail("排雷选项不匹配");
+      };
+      window.submitAudit = function () {
+        var val = (document.getElementById("audit-inp").value || "").trim();
+        window.appState.auditAnswer = val;
+        var q = (TRAINING_BANK[window.appState.activeGameId] || TRAINING_BANK.ajiang).levels[window.appState.activeGameLevel];
+        if ((q.accept || []).indexOf(val) !== -1) applyRoundWin(); else applyRoundFail("账目核对有误");
+      };
+
+      document.addEventListener("keydown", function (e) {
+        if (document.getElementById("tab-training").classList.contains("hidden")) return;
+        var q = (TRAINING_BANK[window.appState.activeGameId] || TRAINING_BANK.ajiang).levels[window.appState.activeGameLevel];
+        if (!q || q.kind !== "lane") return;
+        if (e.key === "ArrowLeft") window.flickLane(0);
+        if (e.key === "ArrowRight") window.flickLane(1);
+      });
+
+      /* 11. V7.0 ZERO-ECHO 双引擎智脑：外网真 Gemini 脑桥 + 绝不复读用户原话的纯粹意图引擎 */
+      function getSavedAiProvider() {
+        return (safeStorage.get(AI_PROVIDER_STORAGE) || "compat").trim();
+      }
+      function getSavedBaseUrl() {
+        return (safeStorage.get(AI_BASE_URL_STORAGE) || "").trim().replace(/\/+$/, "");
+      }
+      function getSavedCompatKey() {
+        return (safeStorage.get(AI_COMPAT_KEY_STORAGE) || "").trim();
+      }
+      function getSavedGeminiKey() {
+        return (safeStorage.get(AI_KEY_STORAGE) || "").trim();
+      }
+      function getSavedGeminiModel() {
+        return (safeStorage.get(AI_MODEL_STORAGE) || "gpt-4o-mini").trim();
+      }
+      function hasAnyRemoteAi() {
+        var prov = getSavedAiProvider();
+        if (prov === "gemini") return !!getSavedGeminiKey();
+        return !!(getSavedBaseUrl() && getSavedCompatKey());
+      }
+      function syncAiBadge() {
+        var badge = document.getElementById("header-ai-badge");
+        if (!badge) return;
+        var prov = getSavedAiProvider();
+        if (prov === "gemini" && getSavedGeminiKey()) {
+          badge.textContent = "⚡ Gemini直连 (" + getSavedGeminiModel() + ")";
+        } else if (prov !== "gemini" && getSavedBaseUrl() && getSavedCompatKey()) {
+          badge.textContent = "⚡ 兼容大模型已连 (" + getSavedGeminiModel() + ")";
+        } else {
+          badge.textContent = "🟢 本地活人语义引擎(零复读)";
+        }
+      }
+
+      window.toggleAiProviderFields = function () {
+        var sel = document.getElementById("ai-provider-select");
+        var compat = document.getElementById("ai-compat-fields");
+        var gem = document.getElementById("ai-gemini-fields");
+        if (!sel || !compat || !gem) return;
+        var isGem = sel.value === "gemini";
+        compat.classList.toggle("hidden", isGem);
+        gem.classList.toggle("hidden", !isGem);
+      };
+
+      window.toggleCustomModelInput = function () {
+        var sel = document.getElementById("ai-model-select");
+        var inp = document.getElementById("ai-custom-model-input");
+        if (!sel || !inp) return;
+        inp.classList.toggle("hidden", sel.value !== "custom");
+      };
+
+      window.openAiConfigModal = function () {
+        var provSel = document.getElementById("ai-provider-select");
+        var baseInp = document.getElementById("ai-base-url-input");
+        var compatKeyInp = document.getElementById("ai-compat-key-input");
+        var keyInp = document.getElementById("ai-key-input");
+        var modSel = document.getElementById("ai-model-select");
+        var customInp = document.getElementById("ai-custom-model-input");
+        var resBox = document.getElementById("ai-test-result");
+        var savedMod = getSavedGeminiModel();
+        if (provSel) provSel.value = getSavedAiProvider();
+        if (baseInp) baseInp.value = getSavedBaseUrl();
+        if (compatKeyInp) compatKeyInp.value = getSavedCompatKey();
+        if (keyInp) keyInp.value = getSavedGeminiKey();
+        window.toggleAiProviderFields();
+        if (modSel) {
+          var known = ["gpt-4o-mini", "deepseek-chat", "gemini-2.5-flash"];
+          if (known.indexOf(savedMod) !== -1) {
+            modSel.value = savedMod;
+            if (customInp) customInp.classList.add("hidden");
+          } else {
+            modSel.value = "custom";
+            if (customInp) { customInp.value = savedMod; customInp.classList.remove("hidden"); }
+          }
+        }
+        if (resBox) { resBox.classList.add("hidden"); resBox.textContent = ""; }
+        document.getElementById("ai-config-backdrop").classList.add("open");
+      };
+
+      window.clearGeminiConfig = function () {
+        safeStorage.remove(AI_KEY_STORAGE);
+        safeStorage.remove(AI_COMPAT_KEY_STORAGE);
+        safeStorage.remove(AI_BASE_URL_STORAGE);
+        ["ai-key-input", "ai-compat-key-input", "ai-base-url-input"].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) el.value = "";
+        });
+        syncAiBadge();
+        showToast("已清空本地保存的接口与密钥，当前运行零复读本地语义引擎。");
+      };
+
+      window.resetOldChatCache = function () {
+        LEGACY_KEYS.forEach(function (k) { safeStorage.remove(k); });
+        safeStorage.remove(STORAGE_KEY);
+        safeStorage.set("reemployment_alley_oa_ver", OA_CACHE_VERSION);
+        window.appState.recentReplyHistory = [];
+        showToast("已清理所有旧版缓存，即将刷新…");
+        setTimeout(function () { window.location.reload(); }, 550);
+      };
+
+      window.saveAndTestGeminiConfig = async function () {
+        var prov = (document.getElementById("ai-provider-select").value || "compat").trim();
+        var baseUrl = (document.getElementById("ai-base-url-input").value || "").trim().replace(/\/+$/, "");
+        var compatKey = (document.getElementById("ai-compat-key-input").value || "").trim();
+        var k = (document.getElementById("ai-key-input").value || "").trim();
+        var selVal = document.getElementById("ai-model-select").value;
+        var customVal = (document.getElementById("ai-custom-model-input").value || "").trim();
+        var m = selVal === "custom" ? (customVal || (prov === "gemini" ? "gemini-2.5-flash" : "gpt-4o-mini")) : selVal;
+        var resBox = document.getElementById("ai-test-result");
+
+        safeStorage.set(AI_PROVIDER_STORAGE, prov);
+        if (baseUrl) safeStorage.set(AI_BASE_URL_STORAGE, baseUrl); else safeStorage.remove(AI_BASE_URL_STORAGE);
+        if (compatKey) safeStorage.set(AI_COMPAT_KEY_STORAGE, compatKey); else safeStorage.remove(AI_COMPAT_KEY_STORAGE);
+        if (k) safeStorage.set(AI_KEY_STORAGE, k); else safeStorage.remove(AI_KEY_STORAGE);
+        safeStorage.set(AI_MODEL_STORAGE, m);
+        syncAiBadge();
+
+        resBox.classList.remove("hidden");
+        if (prov !== "gemini") {
+          if (!baseUrl || !compatKey) {
+            resBox.textContent = "ℹ️ 未填完整兼容接口地址或 Key，当前使用零复读本地引擎。";
+            return;
+          }
+          resBox.textContent = "正在测试兼容接口 " + baseUrl + " (" + m + ")…";
+          try {
+            var ctrl = new AbortController();
+            var timer = setTimeout(function () { ctrl.abort(); }, 8000);
+            var endpoint = /\/chat\/completions$/.test(baseUrl) ? baseUrl : (baseUrl + "/chat/completions");
+            var resp = await fetch(endpoint, {
+              method: "POST",
+              signal: ctrl.signal,
+              headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + compatKey
+              },
+              body: JSON.stringify({
+                model: m,
+                messages: [{ role: "user", content: "用不超过8个字确认在线。" }],
+                max_tokens: 30
+              })
+            });
+            clearTimeout(timer);
+            if (!resp.ok) {
+              resBox.textContent = "⚠️ 兼容接口返回 HTTP " + resp.status + "，请核对 Base URL、Key 或模型名。";
+              return;
+            }
+            var data = await resp.json();
+            var reply = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+            resBox.textContent = "✅ 兼容大模型连通成功！回声：" + (reply || "在线").trim();
+            showToast("兼容大模型已接通！聊天与论坛将走实时推理。");
+          } catch (err) {
+            resBox.textContent = "⚠️ 请求失败或跨域受限（已自动保留零复读本地引擎兜底）。";
+          }
+          return;
+        }
+
+        if (!k) {
+          resBox.textContent = "✅ 未填密钥，已启用零复读本地活人语义引擎。";
+          return;
+        }
+        resBox.textContent = "正在直连 Gemini " + m + " 验证密钥…";
+        try {
+          var ctrl2 = new AbortController();
+          var timer2 = setTimeout(function () { ctrl2.abort(); }, 7500);
+          var resp2 = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(m) + ":generateContent?key=" + encodeURIComponent(k), {
+            method: "POST",
+            signal: ctrl2.signal,
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{ role: "user", parts: [{ text: "用不超过8个字确认在线。" }] }],
+              generationConfig: { maxOutputTokens: 30 }
+            })
+          });
+          clearTimeout(timer2);
+          if (!resp2.ok) {
+            resBox.textContent = "⚠️ Gemini 返回 HTTP " + resp2.status + "（若为地区限制，请切回 OpenAI 兼容接口）。";
+            return;
+          }
+          var data2 = await resp2.json();
+          var reply2 = data2 && data2.candidates && data2.candidates[0] && data2.candidates[0].content && data2.candidates[0].content.parts && data2.candidates[0].content.parts[0] && data2.candidates[0].content.parts[0].text;
+          resBox.textContent = "✅ Gemini 连通成功！回声：" + (reply2 || "在线").trim();
+          showToast("Gemini 已接通！");
+        } catch (err2) {
+          resBox.textContent = "⚠️ 网络连接超时（已自动保留零复读本地引擎兜底）。";
+        }
+      };
+
+      function getLiveDossierSnapshot(emp) {
+        var isRift = window.appState.isRift;
+        var notes = isRift ? (emp.pNotes || []) : (emp.nNotes || []);
+        var persona = isRift ? (emp.pPersona || "") : (emp.nPersona || "");
+        return {
+          persona: persona,
+          role: isRift ? emp.pRole : emp.nRole,
+          detail: isRift ? (emp.pOutfit + "；" + emp.pAbility + "；" + emp.pLimits) : (emp.nSummary + "；" + emp.nOutfit),
+          allNotes: notes.join(" / ")
+        };
+      }
+
+      function applyHumanPunctuation(text, empId, personaText) {
+        var s = String(text || "").trim();
+        if (!s) return s;
+        if (empId === "suanpan" && s === "嗒。") return s;
+        s = s.replace(/。$/g, "");
+        if (Math.random() < 0.55) {
+          s = s.replace(/，/g, " ");
+        }
+        if (empId === "sadako" || (personaText && personaText.indexOf("选择困难") !== -1)) {
+          if (s.indexOf("……") === -1) s = s + "……";
+        } else if (empId === "anubis" && /[！！!]/.test(s)) {
+          // 破功炸毛时保留感叹号
+        } else if (Math.random() < 0.22 && !/[？！…]$/.test(s)) {
+          s = s + (Math.random() < 0.5 ? "…" : "");
+        }
+        return s;
+      }
+
+      async function tryRuntimeGemini(systemInstruction, userPrompt) {
+        try {
+          var prov = getSavedAiProvider();
+          var modelName = getSavedGeminiModel();
+          var ctrl = new AbortController();
+          var timer = setTimeout(function () { ctrl.abort(); }, 8500);
+          var raw = "";
+
+          if (prov !== "gemini") {
+            var baseUrl = getSavedBaseUrl();
+            var compatKey = getSavedCompatKey();
+            if (!baseUrl || !compatKey) { clearTimeout(timer); return null; }
+            var endpoint = /\/chat\/completions$/.test(baseUrl) ? baseUrl : (baseUrl + "/chat/completions");
+            var resp = await fetch(endpoint, {
+              method: "POST",
+              signal: ctrl.signal,
+              headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + compatKey
+              },
+              body: JSON.stringify({
+                model: modelName,
+                messages: [
+                  { role: "system", content: systemInstruction },
+                  { role: "user", content: userPrompt }
+                ],
+                temperature: 0.95,
+                max_tokens: 320
+              })
+            });
+            clearTimeout(timer);
+            if (!resp.ok) return null;
+            var data = await resp.json();
+            raw = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content || "";
+          } else {
+            var apiKey = getSavedGeminiKey();
+            if (!apiKey) { clearTimeout(timer); return null; }
+            var url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(modelName) + ":generateContent?key=" + encodeURIComponent(apiKey);
+            var resp2 = await fetch(url, {
+              method: "POST",
+              signal: ctrl.signal,
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                systemInstruction: { parts: [{ text: systemInstruction }] },
+                contents: [{ role: "user", parts: [{ text: userPrompt }] }],
+                generationConfig: { temperature: 0.95, maxOutputTokens: 320 }
+              })
+            });
+            clearTimeout(timer2);
+            if (!resp2.ok) return null;
+            var data2 = await resp2.json();
+            raw = data2 && data2.candidates && data2.candidates[0] && data2.candidates[0].content && data2.candidates[0].content.parts && data2.candidates[0].content.parts[0] && data2.candidates[0].content.parts[0].text || "";
+          }
+
+          if (!raw) return null;
+          var lines = raw.split(/\n+|\|\|\|/).map(function (s) { return s.replace(/^[-•\d.、\s]+/, "").trim(); }).filter(Boolean);
+          return lines.length ? lines.slice(0, 5) : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      /* V7.0 ZERO-ECHO 离线自然语义引擎：15类意图分类 + 人设词素动态调制，绝不拼接/复读用户原话 */
+      function classifyMessageIntent(raw) {
+        if (/收留|编外|新人|加入|群名|铁四角|第五人|欢迎|拉群/.test(raw)) return "welcome";
+        if (/冲浪|打电话|吃瓜|画饼|内卷|社死|破防|躺平|emo/.test(raw)) return "slang";
+        if (/规矩|古董|香炉|对齐|摆|礼器|破功|阿努比斯|消消气|立规|气派|碰歪|仪式/.test(raw)) return "rule";
+        if (/晕车|晕车贴|末节|车厢|牛马|毁灭|通勤/.test(raw)) return "bus";
+        if (/钱|报销|扣|绩效|发票|预算|补贴|香火|当铺|违约|欠|工资|穷|打折|便宜|抹零/.test(raw)) return "money";
+        if (/吃|夜宵|麻辣烫|啤酒|饿|外卖|咖啡|水|零食|关东煮|奶茶|喝|核桃油/.test(raw)) return "food";
+        if (/查|监控|ACMA|穿帮|投诉|警察|物业|分机|蓝屏|鬼|出事|救|封条|露馅|欺负|背锅|失误|麻烦/.test(raw)) return "crisis";
+        if (/困|累|加班|睡|熬夜|绷带|下班|休息|摸鱼/.test(raw)) return "tired";
+        if (/机车|飙车|头盔|摩托|兜风|雨夜|帅炸/.test(raw)) return "bike";
+        if (/占卜|塔罗|算卦|运势|香薰|签/.test(raw)) return "fortune";
+        if (/电台|晚安|听到了|雪花|电视|井/.test(raw)) return "radio";
+        if (/八卦|听说|秘密|谁|秘密|内幕/.test(raw)) return "gossip";
+        if (/好看|厉害|帅|美|谢谢|辛苦|棒|夸|喜欢|稳|靠谱|顺风/.test(raw)) return "praise";
+        if (/早|你好|在吗|哈喽|hi|hello|冒泡|干嘛|忙吗/.test(raw)) return "greet";
+        return "chat";
+      }
+
+      function generateZeroEchoNaturalBubbles(emp, userText) {
+        var snap = getLiveDossierSnapshot(emp);
+        var pText = snap.persona || "";
+        var raw = (userText || "").trim();
+        var intent = classifyMessageIntent(raw);
+        var history = window.appState.recentReplyHistory;
+        var maxCount = !window.appState.humanBurst ? 1 : (emp.id === "suanpan" ? (Math.random() < 0.65 ? 1 : 2) : (1 + Math.floor(Math.random() * 5)));
+
+        // 动态提取档案「性格 / 口癖」中用户临时加的性格关键词
+        var dynamicPersonaLines = [];
+        if (/暴躁|生气|炸毛|火大|烦/.test(pText)) dynamicPersonaLines.push("今天火气本来就旺 有话快讲别磨蹭");
+        if (/温柔|软绵|好说话|体贴/.test(pText)) dynamicPersonaLines.push("慢慢来 别把自己逼太紧啦");
+        if (/高冷|冷漠|寡言|惜字/.test(pText)) dynamicPersonaLines.push("嗯 少废话 办正事要紧");
+        if (/话痨|八卦|吃瓜|兴奋/.test(pText)) dynamicPersonaLines.push("快多讲两句 听着还挺热闹");
+        if (/傲娇|嘴硬/.test(pText)) dynamicPersonaLines.push("哼 才不是特意顺着你说话呢");
+
+        // 11 位员工 × 15 种自然意图语料（严格零括号复读、零生硬朗读档案）
+        var VOICE_BANK = {
+          ajiang: {
+            welcome: ["又多一个编外人员 现在算起来一共有五个人了", "虽然算不清四角怎么变成五角 但以后夜路跑腿算你一份", "记得准点"],
+            slang: ["网上冲浪是要去海边踏水吗 我刚把防潮油纸伞找出来", "地图上查不到这附近有海 难道要坐末班车过去", "还是说跟上次打电话一样不是字面意思"],
+            rule: ["后院那些青铜瓶子我路过都绕着走", "上次阿努比斯发火的声音整条巷子都听见了"],
+            bus: ["生姜晕车贴放末节车厢扶手旁了", "末班车今天脸色又有点发绿"],
+            money: ["我只管准点送货 算钱的事要去找算盘", "不过他笑眯眯拨珠子的时候最好别凑太近"],
+            food: ["麻辣烫味道太大 容易把糯米袋熏串味", "要吃的话放通风口那边"],
+            crisis: ["谁敢欺负自己人 我直接挡在前面", "我动作慢但抗揍 门栓我已经抵好了"],
+            tired: ["子时还没到 先去眯一会儿吧", "凉白开和薄荷膏都在老地方"],
+            bike: ["阿涟骑车太快 风把我的斗笠吹歪了好几次", "雨天路滑 慢点稳当"],
+            fortune: ["我不懂算卦 只知道黄符贴正了心里踏实"],
+            radio: ["昨晚路过电台室 贞子的小电视又在闪雪花", "我顺手帮她把天线扶正了"],
+            gossip: ["他们说的话弯弯绕绕太多 我没太听明白", "总之自己人别吃亏就行"],
+            praise: ["份内之事 准点送达本来就是规矩", "下次有急件直接喊我就行"],
+            greet: ["我在 刚核对完今晚的配送清单", "有什么要跑腿的直接说"],
+            chat: ["听懂了 大概明白你的意思", "按规矩办 自己人这边我盯着呢", "有情况随时敲铃"]
+          },
+          elsa: {
+            welcome: ["好的呢 既然进来了就别客气啦~", "反正群名也懒得改 凑合当个编外吉祥物挺好的呢", "只要不问太让人无语的问题 姐姐还是很温柔的哦"],
+            slang: ["哎呀 阿僵真把油纸伞拿出来了？你们别欺负老实人嘛~", "不过看着他一本正经找海滩的样子 确实挺下饭的呢"],
+            rule: ["阿努比斯大人立的规矩多庄重呀", "我不过是顺手把香炉往左挪了半寸 他怎么就气成那样了 真可惜呢~"],
+            bus: ["末班车又在末节车厢念叨毁灭世界啦？", "真可爱呢 晕着车还不忘盯着全车厢"],
+            money: ["找算盘谈钱呀 祝你好运呢~", "记得把发票贴平了 不然他笑着驳回的样子可比我温柔多了"],
+            food: ["辛苦啦 吃点热乎的确实不错呢", "不过可别带进后院熏到某位古神的青铜香炉 否则又要炸毛啦~"],
+            crisis: ["哦？有人敢把主意打到咱们头上？", "刚才的礼貌全收回 报个名字 我现在就去把他们骂到怀疑人生"],
+            tired: ["天天连轴转确实辛苦啦 炉火这边有新调的安神香", "撑不住就先歇着 活儿丢给老贺擦屁股就好呢"],
+            bike: ["阿涟整天轰他那台破机车 吵得炉灰都要震出来了", "也就他敢直接把阿努比斯的规矩牌当路障绕过去"],
+            fortune: ["想占一卦呀？好的呢 只要说一句真话当柴火就行", "放心 自己人不收你高价哦"],
+            radio: ["贞子那孩子面无表情只是社恐啦 外面那些人还真把她当高冷女神供着呢"],
+            gossip: ["茶水间天天都有新鲜乐子 尤其是看某些人一本正经犯蠢的时候~"],
+            praise: ["嘴这么甜呀 好的呢 算你过关啦~", "难得听见句像样的话 心情都好不少呢"],
+            greet: ["好的呢 今天气色看着还行呀~", "找我占卜还是单纯来摸鱼的呀"],
+            chat: ["听起来很有想法呢 虽然细想之下槽点还真不少呀~", "行啦 看在自己人的份上 就不扎你心了", "有事直接开口便是"]
+          },
+          medusa: {
+            welcome: ["人多一点也好 跑腿干活的永远不嫌多", "先说好 当铺这边明码标价 哪怕是自己人也要按规矩走账", "当然 真在外面惹了麻烦算我的"],
+            slang: ["少在群里教阿僵那些乱七八糟的新词 他真会提着伞去海边", "有这闲工夫不如多核两张契约"],
+            rule: ["阿努比斯那套古礼虽然老派 但比外面那些野路子顺眼多了", "你们少去招惹他 省得他又掀桌子"],
+            bus: ["末班车只要不把晕车吐到我的古玩箱上 随他怎么在末节车厢摸鱼"],
+            money: ["想典当还是估价？报价照旧黑心 一分不打折", "爱当不当 反正最后你还得回来找我", "……如果是急用钱救命 另算"],
+            food: ["我对吃喝没兴趣 别把油渍蹭到柜台账本上就行", "冰水放角落了 自便"],
+            crisis: ["敢动我罩着的人？", "当铺暗格里的逾期石化契约正好缺个活靶子", "退到我后面 剩下的交给我处理"],
+            tired: ["撑不住就去后间歇半小时 别在柜台前打瞌睡", "我日常不戴墨镜 全靠自己收束视线 少盯着我发呆"],
+            bike: ["阿涟手脚还算利索 就是脑子太直 迟早被他自己莽进沟里"],
+            fortune: ["我不信虚无缥缈的占卜 只认白纸黑字按过手印的契约"],
+            radio: ["贞子那点社恐毛病习惯就好 谁要是敢欺负她 自己掂量后果"],
+            gossip: ["少打听没用的 管好自己手头的活计比什么都强"],
+            praise: ["眼光还算凑合 这对矿石发饰成色确实不差", "少拍马屁 账目该算清的照样算清"],
+            greet: ["有事说事 没预约也先报个来意", "今天心情还行 算你运气不错"],
+            chat: ["这事我心里有数 不必反复提醒", "行了 自己人这边我兜着", "没别的事就先去忙吧"]
+          },
+          sadako: {
+            welcome: ["欢迎……那个……其实大家人都很好的……", "不对 刚才好像有点太热情了……（面无表情盯着屏幕其实手心全是汗）", "总之以后一起值班吧……"],
+            slang: ["网上冲浪……应该不用真的下水吧……", "要是顺着网线爬过去的话……算了还是别试了……"],
+            rule: ["后院的规矩好多……我路过连呼吸都不敢大声……", "上次三更敲把鼎推齐的时候 我差点吓得缩回井里……"],
+            bus: ["末班车站在最后一节车厢看着挺吓人的……其实他只是晕车难受……"],
+            money: ["报销单……我每次填都怕选错栏……", "算盘先生笑起来的时候……有点可怕……不对他其实会帮我们抹零的……"],
+            food: ["外卖……我都可以……真的都可以……", "（面对菜单纠结了二十分钟）……要不你直接帮我拍板吧……"],
+            crisis: ["要是有人欺负你……我可以从屏幕里爬出来吓他……", "不对 万一老式电视机卡住怎么办……", "总之我不会让外人动你的……真的……"],
+            tired: ["夜班确实好困……信号都有点雪花了……", "早点休息吧……晚安……我这边盯着呢……"],
+            bike: ["阿涟骑机车风好大……会把我的头发全吹乱……不对这样好像就遮不住脸了……"],
+            fortune: ["今天……宜安安静静待在工位上……大概吧……"],
+            radio: ["谢谢……你听到了……", "小电视里的杂音安静下来了……今晚可以睡个好觉了……"],
+            gossip: ["我……我什么都没听见……（把屏幕亮度调到最低）"],
+            praise: ["谢谢……你没有被我的扑克脸吓跑……", "那个……其实我只是社恐不知道该摆什么表情……"],
+            greet: ["……你好……（打字删改了七遍才发出来）", "刚调好电台频道 有什么需要帮忙的吗……"],
+            chat: ["嗯……我听到了……", "那个……虽然有点拿不准主意 但我站你这边……", "……先这样……有事随时喊我……"]
+          },
+          anubis: {
+            welcome: ["既入临界之门 便须守临界的规矩", "不管编内编外 凡事讲求仪轨与分寸 切莫学那几个混世魔王"],
+            slang: ["荒唐！市井俚语粗鄙不堪 竟把阿僵糊弄得团团转", "日后在后院一律禁用此等怪词"],
+            rule: [
+              "放肆！！规矩是用来敬畏的 不是给你当新鲜玩意随口拿捏的！！",
+              "艾尔莎阴阳怪气 阿涟乱掀阵仗 三更敲还把香炉推歪半毫米 你们存心气死本座是不是！！",
+              "若真不小心碰歪了礼器 立刻依古礼摆正 休要嬉皮笑脸蒙混过关！！",
+              "哼 算你还有几分眼力 识得前朝古礼的体面"
+            ],
+            bus: ["末班车虽终日垂头丧气 倒还算守在末节车厢的本分位置上"],
+            money: ["身外之物皆有因果权重 岂能市侩计较", "不过美杜莎那黑心报价 确实有失体统"],
+            food: ["用膳须在茶水间依序而食 严禁端着汤碗踏入礼器陈列室半步！", "上次谁把油渍滴在青铜案上 本座还没算账！"],
+            crisis: ["放肆！！何方宵小竟敢越界欺凌临界之人！", "规矩已立：凡动我方同僚者 本座的真理天平当场判他出局！"],
+            tired: ["夜深露重 既已值守完毕便依时歇息 莫要失了体面", "本座尚在后院巡检 尔等安心便是"],
+            bike: ["提起阿涟便来气！！那小子骑着铁驴横冲直撞 昨夜险些掀翻本座刚布好的仪轨！！"],
+            fortune: ["天命与因果皆在真理天平之上 岂是几张竹签能妄断的"],
+            radio: ["贞子那孩子虽寡言 却从不乱动后院器物 甚好"],
+            gossip: ["君子慎独 切莫在背后议论同僚是非"],
+            praise: ["哼 总算还有个懂礼数、识得古物气派的明白人", "既如此 今日便破例准你入内观礼片刻"],
+            greet: ["行礼免了 站姿端正些 有何要事直陈便是", "今日后院清净 难得无人胡闹"],
+            chat: ["规矩既定 便当雷厉风行执行 绝无通融", "尔等在外行事多加小心 若真遇强敌 本座自会出手兜底"]
+          },
+          zhenbianmeng: {
+            welcome: ["哈欠……欢迎新同事呀……", "不好意思刚才差点站着睡着 以后一起摸鱼吧……"],
+            slang: ["冲浪……听起来像在水床上睡觉 好舒服……", "别管那么多啦 躺平最省力气……"],
+            rule: ["阿努比斯一发火声音好大 吵得我差点散架……", "我没翅膀也没尾巴 重新缠好绷带继续睡啦……"],
+            bus: ["在末节车厢摇摇晃晃的 末班车居然会晕车 好可怜……"],
+            money: ["医用绷带又快用完了……", "还好算盘每次都会悄悄帮我把耗材账抹平……"],
+            food: ["吃饱了正好犯困……", "帮我带杯热牛奶吧 哈欠……"],
+            crisis: ["（白雾与医用白绷带骤然缠紧 困意全散）谁敢动自己人", "报个名字 今晚我就去他梦里把剧本全改了"],
+            tired: ["太懂这种困到灵魂出窍的感觉了……", "我给你吹一缕安神白雾 闭眼眯十分钟吧……"],
+            bike: ["坐阿涟的机车风太吹脸了 绷带都要被吹散啦……"],
+            fortune: ["今日运势……宜闭眼补觉 忌动脑筋……"],
+            radio: ["深夜电台的白噪音最好听了 每次听着就能秒睡……"],
+            gossip: ["唔……太复杂了 听着听着眼皮就打架了……"],
+            praise: ["嘿嘿 谢谢夸奖……", "其实我也没做什么 就是习惯护着自己人嘛……"],
+            greet: ["哈欠……刚缠完第43卷绷带……", "声音轻一点点哦 我脑子还没完全开机……"],
+            chat: ["迷迷糊糊听懂了……", "放心吧 自己人的事我肯定记在心上……", "哈欠……先靠一会儿……"]
+          },
+          hemingsi: {
+            welcome: ["来来来 欢迎加入！老贺罩你", "平时别太拘谨 有啥搞不定的小失误私下找我 我走灰色路子帮你圆"],
+            slang: ["哈哈 你们别逗阿僵了 他真把救生圈翻出来了", "群里活跃点挺好 不过别让 ACMA 抓到把柄就行"],
+            rule: ["哎哟我的祖宗们 少去惹阿努比斯炸毛了", "他一破功掀桌子 最后还不是我拿着朱砂笔在后面写检讨"],
+            bus: ["末班车天天喊着世界毁灭 其实是心疼那帮加班牛马 又不好意思直说"],
+            money: ["票据先塞我西装内袋 抬头不对我找关系帮你改", "周五五点半喝冰啤酒前准保给你弄妥"],
+            food: ["夜宵算我的 走招待费灰色通道报销", "不过别在后院吃 省得阿努比斯又找我投诉"],
+            crisis: ["别慌 天塌下来有老贺在灰色地带给你擦屁股", "监控记录和报备单我已经改成夜间防汛演练了 谁也查不出破绽"],
+            tired: ["辛苦了辛苦了 熬过这阵周五五点半准点撤", "天大的事也等老贺喝完冰啤酒再说"],
+            bike: ["阿涟那小子骑车太野 违章罚单我都替他压在抽屉最底层了"],
+            fortune: ["求签问卜图个乐子 真遇上麻烦还得靠老贺的关系网"],
+            radio: ["贞子那边深夜电台的投诉单我都按音频测试结案了 稳得很"],
+            gossip: ["这些内部消息听听就罢 出了这道门谁也别往外漏半个字"],
+            praise: ["好说好说 大家互相兜底嘛", "只要咱们内部团结 这点小风浪算啥"],
+            greet: ["哟 忙着呢？刚替外勤挡完一轮物业盘问", "有啥需要老贺打掩护的尽管开口"],
+            chat: ["听老贺一句劝 凡事留个心眼", "真捅出篓子也别怕 灰色路子我熟得很 肯定保你过关"]
+          },
+          alian: {
+            welcome: ["啧 总算来个新人了！以后跟着哥混", "机车后座留给你 谁敢欺负你报我名字"],
+            slang: ["笑死 网上冲浪还要带油纸伞 阿僵也太纯了", "走 晚上我骑机车带你去高架吹风 才叫真冲浪"],
+            rule: ["啧 阿努比斯那老古董摆得跟灵堂似的 我尾气一轰就全散了", "他越立规矩我越想踩油门 气死他算了"],
+            bus: ["末班车这辈子最大的遗憾大概就是坐不了我的机车 一上车就晕得怀疑人生"],
+            money: ["钱不钱的无所谓 帅就完了", "真没钱吃饭了跟哥说 我请你"],
+            food: ["走啊 骑车去巷口撸串 十分钟来回帅炸！", "顺便给末班车带两片晕车贴 免得他又吐魂"],
+            crisis: ["废话少说 报坐标！", "我机车油门已经拧到底了 五分钟内冲过去掀翻他们！"],
+            tired: ["累啥啊 出来兜两圈风就清醒了", "真撑不住就歇着 哥替你顶半班"],
+            bike: ["啧 刚改的排气声浪跟头盔涂装 整条再就业巷找不出第二台这么帅的！"],
+            fortune: ["信什么签筒啊 命运全握在自己拧油门的手里！"],
+            radio: ["谁要是敢顺网线爬过来骚扰贞子 我第一个顺水洼过去掀翻他"],
+            gossip: ["有话直说最痛快 藏着掖着多没劲"],
+            praise: ["啧 算你有眼光 帅炸了吧！", "下次带你体验一把雨夜漂移"],
+            greet: ["哟 刚擦完头盔准备出门", "有事直说 别磨磨唧唧的"],
+            chat: ["懂了 交给我办就行", "反正有我在 谁也别想动咱们的人一根汗毛"]
+          },
+          sangeng: {
+            welcome: ["嘻嘻！欢迎新伙伴加入！", "你的工号牌歪了两毫米 我刚帮你摆正啦！"],
+            slang: ["冲浪好玩吗？我也想去玩水！", "不过海浪要是拍得不对称我会难受死的"],
+            rule: ["不是我想气阿努比斯呀 是他的青铜鼎跟地砖缝差了半毫米不对齐！", "我强迫症犯了才好心帮他推齐的 谁知道他直接炸毛了！"],
+            bus: ["末班车站在最后一节车厢左右对称的位置 看着特别顺眼！"],
+            money: ["上次打碎两只玻璃杯被算盘记小黑板了……", "还好他笑眯眯地帮我把零头抹掉了 嘿嘿"],
+            food: ["吃零食的时候记得把包装袋折成整齐的正方形哦！", "不然我强迫症犯了会忍不住帮你叠"],
+            crisis: ["敢欺负自己人？！", "今晚三更我就去他家楼板底下连拍三百颗玻璃弹珠 吵死他！"],
+            tired: ["累了就数弹珠玩吧 一颗两颗三颗 必须整整齐齐排成一排", "困了就去睡 我帮你盯着门禁"],
+            bike: ["阿涟的两只后视镜角度差了一点点 每次看我都好想帮他掰对称！"],
+            fortune: ["抽签一定要从正中间那根抽才准！"],
+            radio: ["深夜三点整报时最准啦 一秒都不能差！"],
+            gossip: ["嘻嘻 我半夜巡更的时候听见好多小秘密 不过只告诉自己人！"],
+            praise: ["嘻嘻 夸我我也不会把弹珠分你的 除非你帮我一起对齐！", "自己人当然要互相帮忙啦"],
+            greet: ["叮叮当当~ 刚巡完三楼走廊", "快看看你桌角的本子对齐了没有！"],
+            chat: ["好呀好呀 听你的！", "等我先把这排杯子摆成一条直线就过来！"]
+          },
+          mobanche: {
+            welcome: ["（隔着围巾闷声）欢迎……又多一个陪着熬夜的倒霉蛋", "世界赶紧毁灭吧 这样大家都不用上班了"],
+            slang: ["冲浪……听着就晕 坐车我已经够晕了", "别问我 站最后一节车厢盯人很累的"],
+            rule: ["阿努比斯天天立规矩不累吗 班味比我还重", "我只想在最后一节车厢安静摸鱼 等世界毁灭"],
+            bus: ["我又不是司机 站在最后一节车厢盯着满车加班牛马还要跟着晕车 吐魂了……", "天天看着他们熬夜加班 班味重得想让世界赶紧毁灭"],
+            money: ["这点工资连买生姜晕车贴都不够……", "算盘要是敢扣我钱 我就把他算珠全撒车厢里"],
+            food: ["别在我面前提重口味吃的 我站末节车厢正晕车呢 胃里翻江倒海……", "给我递片晕车贴就行 谢了"],
+            crisis: ["（死鱼眼骤冷）哪个不长眼的敢惹自己人", "我站在末节车厢盯着呢 敢上来直接把他甩进跨界死角站台"],
+            tired: ["又加班……为什么还不下班 世界什么时候毁灭……", "靠在末节车厢栏杆上已经灵魂出窍了"],
+            bike: ["阿涟别来招惹我 光看他骑车转弯我就已经开始天旋地转了"],
+            fortune: ["不用算了 每天的运势都是上班、晕车、想毁灭"],
+            radio: ["末班车收班以后 只剩贞子那台小电视还亮着微光"],
+            gossip: ["没力气吃瓜 末节车厢这边安静待着就好"],
+            praise: ["……谢了 晕车贴很好用", "难得有个不烦人的同事 以后末节车厢给你留个清净角"],
+            greet: ["（扶着末节车厢栏杆）在……刚送走一车加班牛马 好晕", "有事快说 我要继续摸鱼了"],
+            chat: ["听见了 班味太重不想多说话……", "放心 末节车厢这边我盯着 自己人出不了事"]
+          },
+          suanpan: {
+            welcome: ["嗒。和气生财 欢迎加入临界", "入职前三个月没有全勤奖 报销记得贴正规发票哦"],
+            slang: ["和气生财 网线冲浪不耗电费的话账房就不计成本了", "少折腾多创收才是正道"],
+            rule: ["和气生财 阿努比斯立他的规矩 我算我的账目 互不干涉", "不过他气炸毛砸坏的器物 折旧费我可一笔笔记着呢"],
+            bus: ["末班车每月的生姜晕车贴我走防暑降温补贴核销了 和气生财"],
+            money: ["嗒。和气生财 成本、折旧与预算一分不能少", "外人违约按双倍复利算；自己人这笔账我悄悄抹零了 笑眯眯记账才是正道"],
+            food: ["聚餐可以 超过每人五十元标准的部分自理哦", "和气生财 记得开增值税普通发票"],
+            crisis: ["敢动临界的人？算珠一响 因果违约金按分钟翻倍计息", "自己人损失的经费账房全额兜底 尽管放手去干"],
+            tired: ["加班没有加班费 只有精神鼓励哦 和气生财", "早点干完早点关灯 还能省点电费"],
+            bike: ["阿涟的机车改装费一律不予报销 笑眯眯驳回才是规矩"],
+            fortune: ["抽签一次十积分 账房这边已经记上流水了 和气生财"],
+            radio: ["深夜电台电费超标的部分 自己人内部已做平账处理"],
+            gossip: ["账本上记得比八卦清楚多了 和气生财"],
+            praise: ["嗒。和气生财 嘴甜也不能当发票抵扣", "不过看在自己人的份上 下次报销优先给你审"],
+            greet: ["嗒。和气生财 找我算账还是交单据呀？", "今日汇率平稳 宜攒钱忌乱花"],
+            chat: ["和气生财 这笔账我心里有数", "自己人尽管放心 账房永远向着自家人"]
+          }
+        };
+
+        var lines = (VOICE_BANK[emp.id] && (VOICE_BANK[emp.id][intent] || VOICE_BANK[emp.id].chat))
+          ? (VOICE_BANK[emp.id][intent] || VOICE_BANK[emp.id].chat).slice()
+          : (function () {
+              var pool = [];
+              var p = (snap.persona || "").trim();
+              var r = (snap.role || "").trim();
+              var d = (emp.dept || "").trim();
+              var n = (emp.name || "编外").trim();
+              if (intent === "greet") {
+                pool.push(n + "在呢 刚核完手头的活");
+                pool.push("嗯 我在 有什么事直接说");
+              } else if (intent === "food") {
+                pool.push("顺手带过来的东西先放工位边上 别弄脏单据");
+                pool.push("听着还行 要不先垫一口再说");
+              } else if (intent === "crisis") {
+                pool.push("放心 有事自己人先顶着 不会让你单独扛");
+                pool.push("先稳住 别慌 我这边盯着呢");
+              } else if (intent === "money") {
+                pool.push("账目和排班的事得看清楚 别稀里糊涂就签字");
+                pool.push("先对一下明细 省得后面扯皮");
+              } else if (intent === "tired") {
+                pool.push("能喘口气就喘口气 别硬撑到散架");
+                pool.push("先歇会儿 剩下的晚点再理");
+              } else {
+                pool.push("听明白了 咱按现在这节奏往下走");
+                pool.push("这事有点意思 我先记小本本上了");
+                pool.push("行 知道了 随时喊我");
+              }
+              if (p) {
+                var shortP = p.replace(/[。！!？?…]+$/g, "").slice(0, 28);
+                pool.push("按我这脾气 " + shortP);
+                pool.push("别忘了我平时啥样 " + shortP);
+              }
+              if (r) pool.push(r + "这边刚交接完 没掉链子");
+              if (d) pool.push(d + "今天风平浪静 暂时没幺蛾子");
+              return pool;
+            })();
+
+        if (dynamicPersonaLines.length && Math.random() < 0.65) {
+          lines.splice(1, 0, dynamicPersonaLines[0]);
+        }
+
+        // 历史去重筛选，确保每次发言都不重复且绝不包含用户原话括号引用
+        var picked = [];
+        for (var i = 0; i < lines.length && picked.length < maxCount; i++) {
+          var formatted = applyHumanPunctuation(lines[i], emp.id, pText);
+          if (history.indexOf(formatted) === -1 && picked.indexOf(formatted) === -1) {
+            picked.push(formatted);
+          }
+        }
+        if (!picked.length) {
+          picked.push(applyHumanPunctuation(lines[Math.floor(Math.random() * lines.length)], emp.id, pText));
+        }
+
+        picked.forEach(function (l) {
+          history.push(l);
+          if (history.length > 35) history.shift();
+        });
+        return picked.slice(0, maxCount);
+      }
+
+      async function getCharacterReplyBubbles(emp, userText, contextSummary) {
+        var isRift = window.appState.isRift;
+        var me = window.appState.playerBadge.name;
+        var snap = getLiveDossierSnapshot(emp);
+        var hasCustomKey = hasAnyRemoteAi();
+
+        if (hasCustomKey) {
+          var sys =
+            "你正在扮演《再就业巷》「临界文化传播有限公司」的员工：" + emp.name + "（部门：" + emp.dept + "）。" +
+            "【第一优先级性格与口癖】：严格按照用户当前在档案中设定的性格说话：「" + snap.persona + "」。" +
+            "【全公司通用底色】：全员对外各怀鬼胎，但对内全员极其护短（自己人出事一定会兜底）。" +
+            "【角色互克关系】：阿努比斯是念旧立规矩的老古董但极易破功炸毛，常被艾尔莎的礼貌厌蠢阴阳、阿涟的机车横冲直撞、三更敲的强迫症重排古董以及阿僵的潮语字面直译气死；末班车不是司机而是站在最后一节车厢盯着人看的幽灵乘务，班味重想毁灭世界且自己严重晕车；贞子重度社恐面无表情常被误认酷哥/酷姐，里层多魂拼合选择困难且言行矛盾。" +
+            "当前最新档案资料：职位「" + snap.role + "」，详情「" + snap.detail + "」，最新便签「" + snap.allNotes + "」。" +
+            "当前频道为：" + (isRift ? "【夹缝终端模式】可以聊怪谈本相、当铺、ACMA、香火钱" : "【常规办公模式】必须伪装成普通职场人，绝对禁止提及鬼怪、僵尸、女巫、夹缝或诅咒") + "。" +
+            "硬性外观铁律：美杜莎从不戴墨镜（靠石化收束藏蛇）；枕边梦没有翅膀也没有尾巴（纯白雾+医用绷带塑形）。" +
+            "绝对禁止复读「" + me + "」的原话！不要把对方的原话放进引号里复读，直接顺着话题自然接话，拆成 1 到 5 行短消息（用换行分隔），不要写长篇大论，允许自然省略号、空格代逗号与口语毛刺。";
+
+          var aiBubbles = await tryRuntimeGemini(sys, "上下文：" + (contextSummary || "无") + "\n对方刚发：" + userText);
+          if (aiBubbles && aiBubbles.length) {
+            return aiBubbles.map(function (b) { return applyHumanPunctuation(b, emp.id, snap.persona); });
+          }
+        }
+        return generateZeroEchoNaturalBubbles(emp, userText);
+      }
+
+      /* 12. WhatsApp 双视图私信与摸鱼小群 + 活人主动冒泡 */
+      function setTypingIndicator(show, whoText) {
+        var bar = document.getElementById("dm-typing-bar");
+        var who = document.getElementById("dm-typing-who");
+        if (!bar) return;
+        if (show) {
+          if (who) who.textContent = whoText || "对方正在输入";
+          bar.classList.remove("hidden");
+          bar.classList.add("flex");
+        } else {
+          bar.classList.add("hidden");
+          bar.classList.remove("flex");
+        }
+      }
+
+      window.toggleProactiveChat = function () {
+        window.appState.proactiveEnabled = !window.appState.proactiveEnabled;
+        var on = window.appState.proactiveEnabled;
+        var b1 = document.getElementById("proactive-global-btn");
+        var b2 = document.getElementById("proactive-drawer-btn");
+        if (b1) { b1.textContent = on ? "🔔 主动聊天：开" : "🔕 主动聊天：关"; b1.classList.toggle("active", on); }
+        if (b2) { b2.textContent = on ? "🔔 主动聊天:开" : "🔕 主动聊天:关"; b2.classList.toggle("active", on); }
+        showToast(on ? "已开启同事主动摸鱼冒泡。" : "已静音同事主动消息。");
+      };
+
+      function startProactiveLoop() {
+        setInterval(async function () {
+          if (!window.appState.proactiveEnabled || window.appState.isSendingDm) return;
+          if (Math.random() > 0.42) return;
+
+          var isGroup = Math.random() < 0.55;
+          if (isGroup) {
+            var grp = GROUP_CHATS[Math.floor(Math.random() * GROUP_CHATS.length)];
+            var senderId = grp.members[Math.floor(Math.random() * grp.members.length)];
+            var emp = EMPLOYEES.find(function (e) { return e.id === senderId; });
+            if (!emp) return;
+            var bubbles = await getCharacterReplyBubbles(emp, "冒泡摸鱼聊两句", "群名：" + grp.name);
+            var msg = bubbles[0];
+            grp.logs.push({ senderId: emp.id, text: msg, time: nowClock() });
+            window.appState.groupLastTs[grp.id] = Date.now();
+            var drawerOpen = document.getElementById("dm-backdrop").classList.contains("open");
+            if (!drawerOpen || window.appState.dmChatType !== "group" || window.appState.activeGroupId !== grp.id) {
+              window.appState.unreadByGroup[grp.id] = (window.appState.unreadByGroup[grp.id] || 0) + 1;
+            }
+            syncUnreadBadges(); renderCommPreviewList();
+            if (drawerOpen) { renderDmConversations(); renderActiveChatRoom(); }
+          } else {
+            var targetId = window.appState.lastModifiedEmpId || EMPLOYEES[Math.floor(Math.random() * EMPLOYEES.length)].id;
+            window.appState.lastModifiedEmpId = null;
+            var emp2 = EMPLOYEES.find(function (e) { return e.id === targetId; });
+            if (!emp2) return;
+            var bubbles2 = await getCharacterReplyBubbles(emp2, "刚忙完打个招呼", "1对1私信主动冒泡");
+            DM_LOGS[emp2.id].push({ sender: "them", text: bubbles2[0], time: nowClock() });
+            window.appState.dmLastTs[emp2.id] = Date.now();
+            var drawerOpen2 = document.getElementById("dm-backdrop").classList.contains("open");
+            if (!drawerOpen2 || window.appState.dmChatType !== "emp" || window.appState.activeDmId !== emp2.id) {
+              window.appState.unreadByEmp[emp2.id] = (window.appState.unreadByEmp[emp2.id] || 0) + 1;
+            }
+            syncUnreadBadges(); renderCommPreviewList();
+            if (drawerOpen2) { renderDmConversations(); renderActiveChatRoom(); }
+          }
+        }, 28000);
+      }
+
+      function getTotalUnread() {
+        var sum = 0;
+        Object.keys(window.appState.unreadByEmp).forEach(function (k) { sum += (window.appState.unreadByEmp[k] || 0); });
+        Object.keys(window.appState.unreadByGroup).forEach(function (k) { sum += (window.appState.unreadByGroup[k] || 0); });
+        return sum;
+      }
+      function syncUnreadBadges() {
+        var n = getTotalUnread();
+        var fab = document.getElementById("dm-unread-badge");
+        if (fab) { fab.textContent = String(n); fab.classList.toggle("hidden", n <= 0); }
+      }
+
+      function getSortedConversations() {
+        var rows = [];
+        GROUP_CHATS.forEach(function (g) {
+          var u = window.appState.unreadByGroup[g.id] || 0;
+          var lm = g.logs[g.logs.length - 1] || { text: "", time: "" };
+          var s = EMPLOYEES.find(function (e) { return e.id === lm.senderId; });
+          rows.push({
+            type: "group", id: g.id, name: g.name, unread: u, ts: window.appState.groupLastTs[g.id] || 0, time: lm.time,
+            preview: (lm.senderId === "me" ? "我：" : (s ? s.name + "：" : "")) + lm.text,
+            avatarHtml: '<div class="w-full h-full flex items-center justify-center text-xs font-bold" style="background:var(--accent-soft);color:var(--accent);">群</div>'
+          });
+        });
+        EMPLOYEES.forEach(function (e) {
+          var u = window.appState.unreadByEmp[e.id] || 0;
+          var logs = DM_LOGS[e.id] || [];
+          var lm = logs[logs.length - 1] || { text: "", time: "" };
+          rows.push({
+            type: "emp", id: e.id, name: e.name, unread: u, ts: window.appState.dmLastTs[e.id] || 0, time: lm.time,
+            preview: (lm.sender === "me" ? "我：" : "") + lm.text,
+            avatarHtml: renderEmployeeAvatar(e)
+          });
+        });
+        rows.sort(function (a, b) { return (b.unread > 0) - (a.unread > 0) || b.ts - a.ts; });
+        return rows;
+      }
+
+      function renderCommPreviewList() {
+        var box = document.getElementById("comm-preview-list");
+        if (!box) return;
+        box.innerHTML = getSortedConversations().slice(0, 7).map(function (r) {
+          var fn = r.type === "group" ? "openGroupChat('" + r.id + "')" : "openDmWithEmp('" + r.id + "')";
+          return '<div class="wa-row" onclick="' + fn + '">' +
+            '<div class="w-9 h-9 rounded overflow-hidden border shrink-0" style="border-color:var(--line);">' + r.avatarHtml + '</div>' +
+            '<div class="flex-1 min-w-0">' +
+              '<div class="flex justify-between items-center"><span class="font-serif-sc text-xs font-bold truncate">' + safeHtml(r.name) + '</span>' + (r.unread > 0 ? '<span class="unread-dot">' + r.unread + '</span>' : '') + '</div>' +
+              '<div class="text-[11px] truncate" style="color:var(--text-muted);">' + safeHtml(r.preview) + '</div>' +
+            '</div></div>';
+        }).join("");
+      }
+
+      window.openDmModal = function () {
+        document.getElementById("dm-backdrop").classList.add("open");
+        applyWaLayoutClasses();
+        renderDmConversations();
+        renderActiveChatRoom();
+      };
+      window.openDmWithEmp = function (empId) {
+        window.appState.dmChatType = "emp";
+        window.appState.activeDmId = empId;
+        window.appState.unreadByEmp[empId] = 0;
+        window.appState.waMobilePane = "room";
+        syncUnreadBadges();
+        window.openDmModal();
+      };
+      window.openGroupChat = function (grpId) {
+        window.appState.dmChatType = "group";
+        window.appState.activeGroupId = grpId;
+        window.appState.unreadByGroup[grpId] = 0;
+        window.appState.waMobilePane = "room";
+        syncUnreadBadges();
+        window.openDmModal();
+      };
+      window.toggleWaSplitView = function () {
+        window.appState.waSplitView = !window.appState.waSplitView;
+        applyWaLayoutClasses();
+      };
+      window.waBackToList = function () {
+        window.appState.waMobilePane = "list";
+        applyWaLayoutClasses();
+      };
+      function applyWaLayoutClasses() {
+        var split = window.appState.waSplitView;
+        var shell = document.getElementById("dm-modal-shell");
+        var listPane = document.getElementById("wa-list-pane");
+        var roomPane = document.getElementById("wa-room-pane");
+        var btn = document.getElementById("wa-layout-btn");
+        if (btn) btn.textContent = split ? "🖥️ 视图：双栏分屏" : "📱 视图：单栏切换";
+        if (split) {
+          shell.classList.remove("max-w-lg"); shell.classList.add("max-w-4xl");
+          listPane.className = "md:col-span-5 flex flex-col min-h-0" + (window.appState.waMobilePane === "room" ? " hidden md:flex" : " flex");
+          roomPane.className = "md:col-span-7 flex flex-col min-h-0" + (window.appState.waMobilePane === "list" ? " hidden md:flex" : " flex");
+        } else {
+          shell.classList.remove("max-w-4xl"); shell.classList.add("max-w-lg");
+          listPane.className = "col-span-12 flex flex-col min-h-0" + (window.appState.waMobilePane === "room" ? " hidden" : " flex");
+          roomPane.className = "col-span-12 flex flex-col min-h-0" + (window.appState.waMobilePane === "list" ? " hidden" : " flex");
+        }
+      }
+
+      window.toggleHumanBurst = function () {
+        window.appState.humanBurst = !window.appState.humanBurst;
+        var b = document.getElementById("burst-toggle-btn");
+        b.textContent = window.appState.humanBurst ? "1-5段连发:开" : "1-5段连发:关";
+        b.classList.toggle("active", window.appState.humanBurst);
+      };
+
+      function renderDmConversations() {
+        var list = document.getElementById("dm-conversations-list");
+        if (!list) return;
+        list.innerHTML = getSortedConversations().map(function (r) {
+          var isCur = (r.type === window.appState.dmChatType) && (r.type === "group" ? r.id === window.appState.activeGroupId : r.id === window.appState.activeDmId);
+          var fn = r.type === "group" ? "openGroupChat('" + r.id + "')" : "openDmWithEmp('" + r.id + "')";
+          return '<div class="wa-row" style="' + (isCur ? "border-color:var(--accent);background:var(--bg-paper);" : "") + '" onclick="' + fn + '">' +
+            '<div class="w-9 h-9 rounded overflow-hidden border shrink-0" style="border-color:var(--line);">' + r.avatarHtml + '</div>' +
+            '<div class="flex-1 min-w-0">' +
+              '<div class="flex justify-between items-center gap-1"><span class="font-serif-sc text-xs font-bold truncate">' + safeHtml(r.name) + '</span>' + (r.unread > 0 ? '<span class="unread-dot">' + r.unread + '</span>' : '<span class="text-[10px]" style="color:var(--text-muted);">' + safeHtml(r.time) + '</span>') + '</div>' +
+              '<div class="text-[11px] truncate" style="color:var(--text-muted);">' + safeHtml(r.preview) + '</div>' +
+            '</div></div>';
+        }).join("");
+      }
+
+      function renderActiveChatRoom() {
+        var feed = document.getElementById("dm-chat-feed");
+        var membersBar = document.getElementById("dm-group-members");
+        var bagBar = document.getElementById("dm-bag-bar");
+        var chipsBar = document.getElementById("dm-chips-bar");
+
+        bagBar.innerHTML = window.appState.bag.length
+          ? '<span class="text-[10.5px]" style="color:var(--text-muted);">投喂：</span>' + window.appState.bag.map(function (item, idx) {
+              return '<button type="button" class="btn-fine text-[10.5px] py-0.5 px-2" onclick="giftItemInChat(' + idx + ')">🎁 ' + safeHtml(item) + '</button>';
+            }).join("")
+          : "";
+
+        if (window.appState.dmChatType === "group") {
+          var grp = GROUP_CHATS.find(function (g) { return g.id === window.appState.activeGroupId; }) || GROUP_CHATS[0];
+          document.getElementById("dm-room-avatar").innerHTML = '<div class="w-full h-full flex items-center justify-center text-xs font-bold" style="background:var(--accent-soft);color:var(--accent);">群</div>';
+          document.getElementById("dm-room-name").textContent = grp.name;
+          document.getElementById("dm-room-status").textContent = (grp.members.length + 1) + " 人 · " + grp.desc;
+          document.getElementById("dm-secondary-btn").textContent = "👀 围观接龙";
+          membersBar.classList.remove("hidden"); membersBar.classList.add("flex");
+          membersBar.innerHTML = grp.members.map(function (mid) {
+            var m = EMPLOYEES.find(function (e) { return e.id === mid; });
+            return m ? '<span class="meta-chip cursor-pointer" onclick="openDmWithEmp(\'' + m.id + '\')">' + safeHtml(m.name) + '</span>' : "";
+          }).join("") + '<span class="stamp-chip">' + safeHtml(window.appState.playerBadge.name) + '（我）</span>';
+
+          feed.innerHTML = grp.logs.map(function (m) {
+            if (m.senderId === "me") {
+              return '<div class="self-end max-w-[82%] rounded-lg px-3 py-1.5 text-xs text-white" style="background:var(--accent);">' + safeHtml(m.text) + '</div>';
+            }
+            var s = EMPLOYEES.find(function (e) { return e.id === m.senderId; });
+            return '<div class="self-start max-w-[88%] flex items-start gap-2">' +
+              '<div class="w-7 h-7 rounded overflow-hidden border shrink-0 mt-0.5" style="border-color:var(--line);">' + (s ? renderEmployeeAvatar(s) : "") + '</div>' +
+              '<div><div class="text-[10px] mb-0.5" style="color:var(--accent);">' + safeHtml(s ? s.name : "群友") + '</div>' +
+              '<div class="rounded-lg px-3 py-1.5 text-xs border" style="background:var(--bg-paper);border-color:var(--line);">' + safeHtml(m.text) + '</div></div></div>';
+          }).join("");
+
+          chipsBar.innerHTML = (grp.quickChips || []).map(function (c) {
+            return '<button type="button" class="btn-fine text-[11px] py-0.5 px-2" onclick="sendQuickChip(\'' + safeHtml(c) + '\')">' + safeHtml(c) + '</button>';
+          }).join("");
+        } else {
+          var emp = EMPLOYEES.find(function (e) { return e.id === window.appState.activeDmId; }) || EMPLOYEES[0];
+          var snap = getLiveDossierSnapshot(emp);
+          document.getElementById("dm-room-avatar").innerHTML = renderEmployeeAvatar(emp);
+          document.getElementById("dm-room-name").textContent = emp.name;
+          document.getElementById("dm-room-status").textContent = snap.role + " · " + snap.persona.slice(0, 22) + "…";
+          document.getElementById("dm-secondary-btn").textContent = "牛皮纸档案";
+          membersBar.classList.add("hidden");
+
+          feed.innerHTML = (DM_LOGS[emp.id] || []).map(function (m) {
+            return '<div class="' + (m.sender === "me" ? "self-end text-white" : "self-start") + ' max-w-[82%] rounded-lg px-3 py-1.5 text-xs border" style="background:' + (m.sender === "me" ? "var(--accent)" : "var(--bg-paper)") + ';border-color:var(--line);">' + safeHtml(m.text) + '</div>';
+          }).join("");
+
+          chipsBar.innerHTML = (DM_QUICK_CHIPS[emp.id] || []).map(function (c) {
+            return '<button type="button" class="btn-fine text-[11px] py-0.5 px-2" onclick="sendQuickChip(\'' + safeHtml(c) + '\')">' + safeHtml(c) + '</button>';
+          }).join("");
+        }
+        feed.scrollTop = feed.scrollHeight;
+      }
+
+      window.handleRoomSecondaryAction = function () {
+        if (window.appState.dmChatType === "group") {
+          triggerGroupPileOn(window.appState.activeGroupId, "大家接着刚才的话聊两句");
+        } else {
+          openDossierModal(window.appState.activeDmId, false);
+        }
+      };
+
+      window.sendQuickChip = function (txt) {
+        document.getElementById("dm-input").value = txt;
+        window.sendDmMessage();
+      };
+
+      window.giftItemInChat = function (idx) {
+        var item = window.appState.bag.splice(idx, 1)[0];
+        if (!item) return;
+        updateEconomyUi(); persistState();
+        document.getElementById("dm-input").value = "顺手给你带了" + item + "！";
+        window.sendDmMessage();
+      };
+
+      function pickRelevantGroupSpeakers(grp, text) {
+        var mentioned = grp.members.filter(function (mid) {
+          var e = EMPLOYEES.find(function (x) { return x.id === mid; });
+          return e && (text.indexOf(e.name) !== -1 || (e.id === "hemingsi" && text.indexOf("老贺") !== -1));
+        });
+        if (/规矩|古董|香炉|破功|阿努比斯/.test(text)) {
+          ["anubis", "elsa", "alian", "sangeng"].forEach(function (kid) {
+            if (grp.members.indexOf(kid) !== -1 && mentioned.indexOf(kid) === -1) mentioned.push(kid);
+          });
+        }
+        var others = grp.members.filter(function (mid) { return mentioned.indexOf(mid) === -1; }).sort(function () { return Math.random() - 0.5; });
+        var count = 2 + Math.floor(Math.random() * 2);
+        return mentioned.concat(others).slice(0, Math.min(grp.members.length, count));
+      }
+
+      async function triggerGroupPileOn(groupId, promptText) {
+        var grp = GROUP_CHATS.find(function (g) { return g.id === groupId; });
+        if (!grp) return;
+        var speakers = pickRelevantGroupSpeakers(grp, promptText);
+        var threadCtx = grp.logs.slice(-4).map(function (m) {
+          var who = m.senderId === "me" ? "我" : ((EMPLOYEES.find(function (e) { return e.id === m.senderId; }) || {}).name || "群友");
+          return who + "：" + m.text;
+        }).join(" | ");
+
+        for (var i = 0; i < speakers.length; i++) {
+          var emp = EMPLOYEES.find(function (e) { return e.id === speakers[i]; });
+          if (!emp) continue;
+          setTypingIndicator(true, emp.name + " 正在看消息并输入");
+          var bubbles = await getCharacterReplyBubbles(emp, promptText, "群名：" + grp.name + "；最近群聊：" + threadCtx);
+          var sliceCount = Math.min(2, bubbles.length);
+          for (var j = 0; j < sliceCount; j++) {
+            var delay = Math.min(950, 260 + bubbles[j].length * 24 + Math.random() * 220);
+            await new Promise(function (r) { setTimeout(r, delay); });
+            grp.logs.push({ senderId: emp.id, text: bubbles[j], time: nowClock() });
+            threadCtx += " | " + emp.name + "：" + bubbles[j];
+            window.appState.groupLastTs[groupId] = Date.now();
+            renderActiveChatRoom(); renderDmConversations(); renderCommPreviewList();
+          }
+        }
+        setTypingIndicator(false);
+      }
+
+      window.sendDmMessage = async function () {
+        if (window.appState.isSendingDm) return;
+        var inp = document.getElementById("dm-input");
+        var btn = document.getElementById("dm-send-btn");
+        var text = (inp.value || "").trim();
+        if (!text) return;
+
+        window.appState.isSendingDm = true;
+        btn.disabled = true;
+        inp.value = "";
+
+        try {
+          if (window.appState.dmChatType === "group") {
+            var grp = GROUP_CHATS.find(function (g) { return g.id === window.appState.activeGroupId; });
+            grp.logs.push({ senderId: "me", text: text, time: nowClock() });
+            window.appState.groupLastTs[grp.id] = Date.now();
+            renderActiveChatRoom(); renderDmConversations(); renderCommPreviewList();
+            await triggerGroupPileOn(grp.id, text);
+          } else {
+            var emp = EMPLOYEES.find(function (e) { return e.id === window.appState.activeDmId; });
+            DM_LOGS[emp.id].push({ sender: "me", text: text, time: nowClock() });
+            window.appState.dmLastTs[emp.id] = Date.now();
+            renderActiveChatRoom(); renderDmConversations(); renderCommPreviewList();
+
+            setTypingIndicator(true, emp.name + " 已读，正在输入");
+            var recentCtx = (DM_LOGS[emp.id] || []).slice(-6).map(function (m) { return (m.sender === "me" ? "对方：" : "我：") + m.text; }).join(" | ");
+            var bubbles = await getCharacterReplyBubbles(emp, text, recentCtx);
+            for (var i = 0; i < bubbles.length; i++) {
+              var delay = Math.min(1100, 280 + bubbles[i].length * 26 + Math.random() * 260);
+              await new Promise(function (r) { setTimeout(r, delay); });
+              DM_LOGS[emp.id].push({ sender: "them", text: bubbles[i], time: nowClock() });
+              window.appState.dmLastTs[emp.id] = Date.now();
+              renderActiveChatRoom(); renderDmConversations(); renderCommPreviewList();
+            }
+          }
+        } finally {
+          setTypingIndicator(false);
+          window.appState.isSendingDm = false;
+          btn.disabled = false;
+        }
+      };
+
+      window.openCreateGroupModal = function () {
+        document.getElementById("cg-name").value = "";
+        document.getElementById("cg-desc").value = "";
+        document.getElementById("cg-members-list").innerHTML = EMPLOYEES.map(function (e) {
+          return '<label class="paper-inset p-1.5 flex items-center gap-1.5 text-xs cursor-pointer"><input type="checkbox" class="cg-cb" value="' + e.id + '" style="width:auto;" /><span class="truncate">' + safeHtml(e.name) + '</span></label>';
+        }).join("");
+        document.getElementById("create-group-backdrop").classList.add("open");
+      };
+
+      window.submitCreateGroup = function () {
+        var name = document.getElementById("cg-name").value.trim();
+        if (!name) return showToast("请输入群名称。");
+        var picked = [];
+        document.querySelectorAll(".cg-cb:checked").forEach(function (c) { picked.push(c.value); });
+        if (picked.length < 2) return showToast("至少选择 2 位员工。");
+        var id = "grp_" + Date.now();
+        GROUP_CHATS.unshift({
+          id: id, name: name, desc: document.getElementById("cg-desc").value.trim() || "摸鱼小群",
+          members: picked,
+          logs: [{ senderId: picked[0], text: "新群拉好了 " + window.appState.playerBadge.name + " 出来冒个泡", time: nowClock() }],
+          quickChips: ["大家好！", "今晚拼夜宵吗？"]
+        });
+        window.appState.groupLastTs[id] = Date.now();
+        window.closeModalById("create-group-backdrop");
+        window.openGroupChat(id);
+      };
+
+      /* 13. 双面客服工单 */
+      function renderCsTicket() {
+        var isRift = window.appState.isRift;
+        var pool = isRift ? CS_RIFT : CS_NORMAL;
+        var idx = isRift ? window.appState.csIndexRift : window.appState.csIndexNormal;
+        document.getElementById("cs-solved-count").textContent = String(isRift ? window.appState.csSolvedRift : window.appState.csSolvedNormal);
+        var tk = pool[idx % pool.length];
+        document.getElementById("cs-ticket-box").innerHTML =
+          '<div class="paper-inset p-3.5 space-y-2.5">' +
+            '<div class="flex justify-between text-xs"><span class="stamp-chip">' + safeHtml(tk.id) + ' · ' + safeHtml(tk.channel) + '</span><span style="color:var(--text-muted);">' + safeHtml(tk.user) + '</span></div>' +
+            '<p class="text-xs sm:text-sm">' + safeHtml(tk.issue) + '</p>' +
+            '<div class="space-y-1.5">' + tk.opts.map(function (o, i) {
+              return '<button type="button" class="btn-fine w-full text-left text-xs py-2" onclick="resolveCs(' + i + ')">' + safeHtml(o.text) + '</button>';
+            }).join("") + '</div>' +
+          '</div>';
+      }
+
+      window.resolveCs = function (i) {
+        var isRift = window.appState.isRift;
+        var pool = isRift ? CS_RIFT : CS_NORMAL;
+        var idx = isRift ? window.appState.csIndexRift : window.appState.csIndexNormal;
+        var tk = pool[idx % pool.length];
+        var opt = tk.opts[i];
+        window.appState.coins = Math.max(0, window.appState.coins + (opt.reward || 0));
+        window.appState.cognition = Math.max(0, window.appState.cognition + (opt.cog || 0));
+        if ((opt.reward || 0) > 0) {
+          if (isRift) { window.appState.csSolvedRift += 1; window.appState.csIndexRift += 1; }
+          else { window.appState.csSolvedNormal += 1; window.appState.csIndexNormal += 1; }
+        }
+        updateEconomyUi(); persistState(); renderCsTicket();
+        showToast(opt.reply);
+      };
+
+      /* 14. 匿名茶水间论坛 + 「刷新新帖」闭环 + 零复读盖楼 */
+      function renderForumPosts() {
+        document.getElementById("forum-my-nick").textContent = window.appState.playerBadge.name;
+        var isRift = window.appState.isRift;
+        var posts = isRift ? FORUM_RIFT : FORUM_NORMAL;
+        document.getElementById("forum-count-badge").textContent = "当前 " + posts.length + " / 30 帖";
+
+        document.getElementById("forum-posts-list").innerHTML = posts.map(function (p) {
+          return '<div class="paper-inset p-3.5 space-y-2">' +
+            '<div class="flex justify-between items-center text-[11px]" style="color:var(--text-muted);"><span>' + safeHtml(p.author) + ' · <span class="font-mono-code">匿名可认</span></span><span>' + safeHtml(p.time) + '</span></div>' +
+            '<div class="font-serif-sc text-sm font-bold">' + safeHtml(p.title) + '</div>' +
+            '<p class="text-xs">' + safeHtml(p.body) + '</p>' +
+            '<div class="space-y-1">' + p.comments.map(function (c) {
+              return '<div class="text-xs px-2.5 py-1.5 rounded border" style="background:var(--bg-paper);border-color:var(--line);"><strong>' + safeHtml(c.nick) + '：</strong>' + safeHtml(c.text) + '</div>';
+            }).join("") + '</div>' +
+            '<div class="flex flex-wrap gap-1.5 pt-1">' +
+              '<input class="flex-1 min-w-[170px]" id="f-reply-' + p.id + '" placeholder="匿名跟帖回复，楼里同事会按最新性格口癖自然接茬…" onkeydown="if(event.key===\'Enter\') submitForumReply(\'' + p.id + '\')" />' +
+              '<button type="button" class="btn-fine text-xs shrink-0" onclick="submitForumReply(\'' + p.id + '\')">回帖</button>' +
+              '<button type="button" class="btn-fine text-xs shrink-0" onclick="banterForumPost(\'' + p.id + '\')">🔥 一键互怼盖楼</button>' +
+            '</div>' +
+          '</div>';
+        }).join("");
+      }
+
+      window.refreshForumPosts = function () {
+        var now = Date.now();
+        if (now - (window.appState.lastForumRefreshAt || 0) < 1400) {
+          return showToast("蹲新瓜太快啦，稍等一秒再刷新。");
+        }
+        window.appState.lastForumRefreshAt = now;
+        var mode = window.appState.isRift ? "rift" : "normal";
+        var pool = FORUM_SEED_POOL[mode];
+        var target = mode === "rift" ? FORUM_RIFT : FORUM_NORMAL;
+        var used = window.appState.usedSeedIds[mode] || [];
+
+        var avail = pool.filter(function (s) {
+          return used.indexOf(s.seedId) === -1 && !target.some(function (p) { return p.seedId === s.seedId; });
+        });
+        if (!avail.length) {
+          window.appState.usedSeedIds[mode] = [];
+          avail = pool.slice();
+        }
+        var pick = avail[Math.floor(Math.random() * avail.length)];
+        window.appState.usedSeedIds[mode].push(pick.seedId);
+
+        target.unshift({
+          id: (mode === "rift" ? "fr_" : "fn_") + Date.now(),
+          seedId: pick.seedId,
+          author: pick.author,
+          title: pick.title,
+          body: pick.body,
+          time: nowClock() + " · 新蹲到",
+          comments: pick.comments.map(function (c) { return { nick: c.nick, text: c.text }; })
+        });
+        if (target.length > 30) target.length = 30;
+        persistState();
+        renderForumPosts();
+        showToast((mode === "rift" ? "夹缝频道" : "茶水间") + "刷出新帖：" + pick.title);
+      };
+
+      window.submitForumPost = async function () {
+        var tInp = document.getElementById("forum-title-input");
+        var bInp = document.getElementById("forum-body-input");
+        var body = (bInp.value || "").trim();
+        if (!body) return;
+        var isRift = window.appState.isRift;
+        var target = isRift ? FORUM_RIFT : FORUM_NORMAL;
+        var post = {
+          id: (isRift ? "fr_" : "fn_") + Date.now(),
+          author: "@" + window.appState.playerBadge.name + "_匿名",
+          title: (tInp.value || "").trim() || body.slice(0, 22),
+          body: body,
+          time: isRift ? "夹缝刚浮现" : "刚刚",
+          comments: []
+        };
+        target.unshift(post);
+        if (target.length > 30) target.length = 30;
+        tInp.value = ""; bInp.value = "";
+        persistState(); renderForumPosts();
+
+        var responders = EMPLOYEES.slice().sort(function () { return Math.random() - 0.5; }).slice(0, 2);
+        for (var i = 0; i < responders.length; i++) {
+          var bubbles = await getCharacterReplyBubbles(responders[i], body, "茶水间新帖标题：" + post.title);
+          bubbles.slice(0, 2).forEach(function (line) {
+            post.comments.push({ nick: responders[i].anonHandle, text: line });
+          });
+          persistState(); renderForumPosts();
+        }
+      };
+
+      window.submitForumReply = async function (postId) {
+        var inp = document.getElementById("f-reply-" + postId);
+        var txt = (inp && inp.value || "").trim();
+        if (!txt) return;
+        var isRift = window.appState.isRift;
+        var post = (isRift ? FORUM_RIFT : FORUM_NORMAL).find(function (x) { return x.id === postId; });
+        if (!post) return;
+        post.comments.push({ nick: "@" + window.appState.playerBadge.name + "（我）", text: txt });
+        inp.value = "";
+        persistState(); renderForumPosts();
+
+        var responder = EMPLOYEES[Math.floor(Math.random() * EMPLOYEES.length)];
+        var ctx = "主贴：" + post.body + "；最近楼层：" + post.comments.slice(-3).map(function (c) { return c.nick + ":" + c.text; }).join(" | ");
+        var bubbles = await getCharacterReplyBubbles(responder, txt, ctx);
+        bubbles.slice(0, 2).forEach(function (line) {
+          post.comments.push({ nick: responder.anonHandle, text: line });
+        });
+        persistState(); renderForumPosts();
+      };
+
+      window.banterForumPost = async function (postId) {
+        var isRift = window.appState.isRift;
+        var post = (isRift ? FORUM_RIFT : FORUM_NORMAL).find(function (x) { return x.id === postId; });
+        if (!post) return;
+        var pair = EMPLOYEES.slice().sort(function () { return Math.random() - 0.5; }).slice(0, 2);
+        var lastLine = post.comments.length ? post.comments[post.comments.length - 1].text : post.body;
+        for (var i = 0; i < pair.length; i++) {
+          var bubbles = await getCharacterReplyBubbles(pair[i], lastLine, "茶水间楼层互怼：" + post.title);
+          post.comments.push({ nick: pair[i].anonHandle, text: bubbles[0] });
+          lastLine = bubbles[0];
+        }
+        persistState(); renderForumPosts();
+        showToast("匿名楼层已完成互怼盖楼。");
+      };
+
+      /* 15. 占卜与兑换 */
+      window.drawFortuneSlip = function () {
+        if (window.appState.coins < 10) return showToast("积分不足 10 点。");
+        window.appState.coins -= 10;
+        var pool = window.appState.isRift ? FORTUNE_RIFT : FORTUNE_NORMAL;
+        var slip = pool[Math.floor(Math.random() * pool.length)];
+        window.appState.coins = Math.max(0, window.appState.coins + slip.coins);
+        window.appState.cognition = Math.max(0, window.appState.cognition + slip.cog);
+        updateEconomyUi(); persistState();
+        document.getElementById("div-slip-title").textContent = slip.title;
+        document.getElementById("div-slip-body").textContent = slip.body + "（结算：" + (slip.coins >= 0 ? "+" : "") + slip.coins + " 🪙，" + (slip.cog >= 0 ? "+" : "") + slip.cog + " 👁️）";
+        showToast("抽签完成：" + slip.title);
+      };
+
+      function renderShopAndBag() {
+        updateEconomyUi();
+        document.getElementById("shop-grid").innerHTML = SHOP_ITEMS.map(function (it) {
+          return '<div class="paper-inset p-3 flex flex-col justify-between">' +
+            '<div><div class="flex justify-between text-xs font-bold"><span>' + safeHtml(it.name) + '</span><span class="font-mono-code" style="color:var(--accent);">🪙 ' + it.price + '</span></div>' +
+            '<p class="text-[11px] mt-1 mb-2" style="color:var(--text-muted);">' + safeHtml(it.desc) + '</p></div>' +
+            '<button type="button" class="btn-accent text-xs py-1" onclick="buyItem(\'' + it.id + '\')">兑换入包</button></div>';
+        }).join("");
+
+        document.getElementById("bag-list").innerHTML = window.appState.bag.length
+          ? window.appState.bag.map(function (n) { return '<span class="meta-chip">🎁 ' + safeHtml(n) + '</span>'; }).join("")
+          : '<span style="color:var(--text-muted);">背包空空如也</span>';
+      }
+
+      window.buyItem = function (id) {
+        var it = SHOP_ITEMS.find(function (x) { return x.id === id; });
+        if (!it || window.appState.coins < it.price) return showToast("积分余额不足。");
+        window.appState.coins -= it.price;
+        window.appState.bag.push(it.name);
+        updateEconomyUi(); persistState(); renderShopAndBag();
+        showToast("已兑换：" + it.name);
+      };
+
+      /* 16. 2027 制式双面电子工牌 */
+      function initBadgePresetDropdown() {
+        var sel = document.getElementById("badge-emp-preset");
+        if (!sel) return;
+        EMPLOYEES.forEach(function (e) {
+          var opt = document.createElement("option");
+          opt.value = e.id;
+          opt.textContent = e.name + " (" + e.no + ")";
+          sel.appendChild(opt);
+        });
+      }
+
+      window.openBadgeModal = function () {
+        document.getElementById("badge-flip-card").classList.remove("is-flipped");
+        renderBadgePreview();
+        document.getElementById("badge-backdrop").classList.add("open");
+      };
+
+      window.flipBadgeCard = function () {
+        document.getElementById("badge-flip-card").classList.toggle("is-flipped");
+      };
+
+      window.applyBadgePreset = function (val) {
+        window.appState.badgePresetId = val;
+        if (val === "self") {
+          var b = window.appState.playerBadge;
+          document.getElementById("pb-no").value = b.no;
+          document.getElementById("pb-name").value = b.name;
+          document.getElementById("pb-role").value = b.role;
+          document.getElementById("pb-origin").value = b.origin;
+        } else {
+          var emp = EMPLOYEES.find(function (e) { return e.id === val; });
+          if (emp) {
+            document.getElementById("pb-no").value = emp.no;
+            document.getElementById("pb-name").value = emp.name;
+            document.getElementById("pb-role").value = window.appState.isRift ? emp.pRole : (emp.dept + " · " + emp.nRole);
+            document.getElementById("pb-origin").value = emp.pOrigin;
+          }
+        }
+        renderBadgePreview();
+      };
+
+      function renderBadgePreview() {
+        var isRift = window.appState.isRift;
+        var preset = window.appState.badgePresetId;
+        var no = document.getElementById("pb-no").value.trim() || "LJ-012";
+        var name = document.getElementById("pb-name").value.trim() || "夜班小陈";
+        var role = document.getElementById("pb-role").value.trim() || "外勤配送部 · 夜班协助员";
+        var origin = document.getElementById("pb-origin").value.trim();
+
+        document.getElementById("badge-stamp").textContent = isRift ? "2027 制式电子工牌 · 夹缝通行证" : "2027 制式电子工牌 · 常规通行";
+        document.getElementById("badge-no-text").textContent = no;
+        document.getElementById("badge-back-no").textContent = "NO. " + no;
+        document.getElementById("badge-name-text").textContent = name;
+        document.getElementById("badge-role-text").textContent = role;
+        document.getElementById("badge-back-desc").textContent = "持卡人：" + name + "（" + role + "）· 2027 年度有效；夹缝模式自动显影认知锚点。";
+
+        var rn = document.getElementById("badge-rift-note");
+        if (isRift && origin) {
+          rn.textContent = "夹缝附注：" + origin;
+          rn.classList.remove("hidden");
+        } else {
+          rn.classList.add("hidden");
+        }
+
+        var photoBox = document.getElementById("badge-photo-box");
+        if (preset !== "self") {
+          var emp = EMPLOYEES.find(function (e) { return e.id === preset; });
+          photoBox.innerHTML = emp ? renderEmployeeAvatar(emp) : renderGrayDefaultSvg("2027", name);
+        } else {
+          photoBox.innerHTML = renderGrayDefaultSvg("2027", name);
+        }
+      }
+
+      window.saveBadgeConfig = function () {
+        if (window.appState.badgePresetId === "self") {
+          window.appState.playerBadge.no = document.getElementById("pb-no").value.trim() || "LJ-012";
+          window.appState.playerBadge.name = document.getElementById("pb-name").value.trim() || "夜班小陈";
+          window.appState.playerBadge.role = document.getElementById("pb-role").value.trim() || "外勤配送部 · 夜班协助员";
+          window.appState.playerBadge.origin = document.getElementById("pb-origin").value.trim();
+        }
+        renderBadgePreview();
+        persistState();
+        showToast("2027 双面工牌信息已更新。");
+      };
+
+      /* 17. JSON 导入导出 & 状态持久化 */
+      function updateEconomyUi() {
+        document.getElementById("stat-coins").textContent = String(window.appState.coins);
+        document.getElementById("stat-cognition").textContent = String(window.appState.cognition);
+        var sc = document.getElementById("shop-coins");
+        if (sc) sc.textContent = String(window.appState.coins);
+      }
+
+      function persistState() {
+        safeStorage.set("reemployment_alley_oa_ver", OA_CACHE_VERSION);
+        safeStorage.set(STORAGE_KEY, JSON.stringify({
+          coins: window.appState.coins,
+          cognition: window.appState.cognition,
+          bag: window.appState.bag,
+          clearedLevels: window.appState.clearedLevels,
+          grades: window.appState.grades,
+          headshots: window.appState.headshots,
+          conceptArts: window.appState.conceptArts,
+          playerBadge: window.appState.playerBadge,
+          proactiveEnabled: window.appState.proactiveEnabled,
+          usedSeedIds: window.appState.usedSeedIds,
+          forumNormal: FORUM_NORMAL.slice(0, 30),
+          forumRift: FORUM_RIFT.slice(0, 30),
+          employees: EMPLOYEES
+        }));
+      }
+
+      window.exportBackupJson = function () {
+        var blob = new Blob([safeStorage.get(STORAGE_KEY) || "{}"], { type: "application/json" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "再就业巷_临界OA_V7零复读双态档案备份.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("已导出双态性格与档案 JSON 备份。");
+      };
+
+      window.triggerImportJson = function () { document.getElementById("json-import-input").click(); };
+      window.handleImportJson = function (e) {
+        var f = e.target.files && e.target.files[0];
+        if (!f) return;
+        var r = new FileReader();
+        r.onload = function (ev) {
+          try {
+            var p = JSON.parse(ev.target.result);
+            if (typeof p.coins === "number") window.appState.coins = p.coins;
+            if (typeof p.cognition === "number") window.appState.cognition = p.cognition;
+            if (Array.isArray(p.bag)) window.appState.bag = p.bag;
+            if (p.headshots && p.headshots.normal && p.headshots.rift) window.appState.headshots = p.headshots;
+            if (p.conceptArts && p.conceptArts.normal && p.conceptArts.rift) window.appState.conceptArts = p.conceptArts;
+            if (p.playerBadge) window.appState.playerBadge = Object.assign(window.appState.playerBadge, p.playerBadge);
+            if (Array.isArray(p.forumNormal)) { FORUM_NORMAL.length = 0; p.forumNormal.forEach(function (x) { FORUM_NORMAL.push(x); }); }
+            if (Array.isArray(p.forumRift)) { FORUM_RIFT.length = 0; p.forumRift.forEach(function (x) { FORUM_RIFT.push(x); }); }
+            if (Array.isArray(p.employees) && p.employees.length) { EMPLOYEES.length = 0; p.employees.forEach(function (x) { EMPLOYEES.push(x); }); }
+            persistState();
+            updateEconomyUi(); renderRosterGrid(); renderForumPosts(); renderCommPreviewList();
+            showToast("JSON 档案导入成功。");
+          } catch (err) {
+            showToast("JSON 文件格式有误。");
+          }
+        };
+        r.readAsText(f);
+        e.target.value = "";
+      };
+
+
+      var _pendingNewEmpPhoto = "";
+
+      window.toggleRosterSearchClear = function () {
+        var inp = document.getElementById("roster-search");
+        var btn = document.getElementById("roster-search-clear");
+        if (inp && btn) btn.classList.toggle("hidden", !(inp.value || "").trim());
+      };
+
+      window.clearRosterSearch = function () {
+        var inp = document.getElementById("roster-search");
+        if (inp) inp.value = "";
+        window.toggleRosterSearchClear();
+        renderRosterGrid();
+      };
+
+      window.openAddEmpModal = function () {
+        _pendingNewEmpPhoto = "";
+        ["new-emp-name", "new-emp-no", "new-emp-handle", "new-emp-nrole", "new-emp-prole", "new-emp-npersona", "new-emp-ppersona"].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) el.value = "";
+        });
+        var chk = document.getElementById("new-emp-graylock");
+        if (chk) chk.checked = false;
+        var prev = document.getElementById("new-emp-photo-preview");
+        if (prev) prev.textContent = "未上传照片，将使用默认灰头像兜底。";
+        var el = document.getElementById("add-emp-backdrop");
+        if (el) el.classList.add("open");
+      };
+
+      window.previewNewEmpPhoto = function (e) {
+        var file = e && e.target && e.target.files && e.target.files[0];
+        if (!file) return;
+        readImageFile(file, function (url) {
+          _pendingNewEmpPhoto = url || "";
+          var prev = document.getElementById("new-emp-photo-preview");
+          if (prev) prev.textContent = _pendingNewEmpPhoto ? ("已载入证件照：" + file.name) : "未上传照片，将使用默认灰头像兜底。";
+        });
+      };
+
+      window.submitNewEmployee = function () {
+        var name = (document.getElementById("new-emp-name").value || "").trim();
+        if (!name) return showToast("请先填写员工姓名。");
+
+        var id = "emp_custom_" + Date.now();
+        var no = (document.getElementById("new-emp-no").value || "").trim() || ("LJ-" + String(EMPLOYEES.length + 1).padStart(3, "0"));
+        var dept = (document.getElementById("new-emp-dept").value || "外勤惊吓部").trim();
+        var handle = (document.getElementById("new-emp-handle").value || "").trim() || ("@" + name + "_编外");
+        var nRole = (document.getElementById("new-emp-nrole").value || "").trim() || "编外协理专员";
+        var pRole = (document.getElementById("new-emp-prole").value || "").trim() || ("夹缝·" + nRole);
+        var nPersona = (document.getElementById("new-emp-npersona").value || "").trim() || "表面守规矩，对内护短。";
+        var pPersona = (document.getElementById("new-emp-ppersona").value || "").trim() || nPersona;
+        var grayLock = !!(document.getElementById("new-emp-graylock") && document.getElementById("new-emp-graylock").checked);
+
+        EMPLOYEES.push({
+          id: id,
+          no: no,
+          dept: dept,
+          name: name,
+          anonHandle: handle,
+          nRole: nRole,
+          nTenure: "新入职",
+          nPersona: nPersona,
+          nSummary: "新归档编外人员，已同步至内部 OA。",
+          nOutfit: "按公司 2027 制式着装。",
+          nNotes: ["【人事归档】：编外新入职，已开通私信与茶水间权限。"],
+          pRole: pRole,
+          pTenure: "夹缝登记",
+          pPersona: pPersona,
+          pOrigin: "自定义编外档案",
+          pOutfit: "待补充夹缝设定",
+          pAbility: "待补充",
+          pLimits: "待补充",
+          pNotes: [],
+          noNormalPhoto: grayLock,
+          isCustom: true
+        });
+
+        if (_pendingNewEmpPhoto) {
+          var mode = window.appState.isRift ? "rift" : "normal";
+          window.appState.headshots[mode][id] = _pendingNewEmpPhoto;
+        }
+
+        DM_LOGS[id] = [{ sender: "them", text: "刚报到，请多关照。", time: nowClock() }];
+        DM_QUICK_CHIPS[id] = ["在吗？", "今天值班顺利吗？", "顺手给你带了点吃的", "最近查得严不严？"];
+        window.appState.dmLastTs[id] = Date.now();
+        window.appState.unreadByEmp[id] = 0;
+
+        var sel = document.getElementById("badge-emp-preset");
+        if (sel && !sel.querySelector('option[value="' + id + '"]')) {
+          var opt = document.createElement("option");
+          opt.value = id;
+          opt.textContent = name + " (" + no + ")";
+          sel.appendChild(opt);
+        }
+
+        persistState();
+        renderRosterGrid();
+        renderCommPreviewList();
+        syncUnreadBadges();
+        window.closeModalById("add-emp-backdrop");
+        showToast("已归档新员工：" + name);
+      };
+
+      window.deleteCustomEmployee = function (empId) {
+        var idx = EMPLOYEES.findIndex(function (e) { return e.id === empId; });
+        if (idx === -1 || !EMPLOYEES[idx].isCustom) return;
+        var removedName = EMPLOYEES[idx].name;
+        EMPLOYEES.splice(idx, 1);
+        delete DM_LOGS[empId];
+        delete DM_QUICK_CHIPS[empId];
+        delete window.appState.dmLastTs[empId];
+        delete window.appState.unreadByEmp[empId];
+        var sel = document.getElementById("badge-emp-preset");
+        if (sel) {
+          var opt = sel.querySelector('option[value="' + empId + '"]');
+          if (opt) opt.remove();
+        }
+        persistState();
+        window.closeModalById("dossier-backdrop");
+        renderRosterGrid();
+        renderCommPreviewList();
+        syncUnreadBadges();
+        showToast("已注销编外档案：" + removedName);
+      };
+
+            /* 18. 启动入口 */
+      function boot() {
+        try {
+          var raw = safeStorage.get(STORAGE_KEY);
+          if (raw) {
+            var p = JSON.parse(raw);
+            if (typeof p.coins === "number") window.appState.coins = p.coins;
+            if (typeof p.cognition === "number") window.appState.cognition = p.cognition;
+            if (Array.isArray(p.bag)) window.appState.bag = p.bag;
+            if (p.clearedLevels) window.appState.clearedLevels = p.clearedLevels;
+            if (p.grades) window.appState.grades = p.grades;
+            if (p.headshots && p.headshots.normal && p.headshots.rift) window.appState.headshots = p.headshots;
+            if (p.conceptArts && p.conceptArts.normal && p.conceptArts.rift) window.appState.conceptArts = p.conceptArts;
+            if (p.playerBadge) window.appState.playerBadge = Object.assign(window.appState.playerBadge, p.playerBadge);
+            if (typeof p.proactiveEnabled === "boolean") window.appState.proactiveEnabled = p.proactiveEnabled;
+            if (p.usedSeedIds) window.appState.usedSeedIds = Object.assign(window.appState.usedSeedIds, p.usedSeedIds);
+            if (Array.isArray(p.forumNormal) && p.forumNormal.length) { FORUM_NORMAL.length = 0; p.forumNormal.forEach(function (x) { FORUM_NORMAL.push(x); }); }
+            if (Array.isArray(p.forumRift) && p.forumRift.length) { FORUM_RIFT.length = 0; p.forumRift.forEach(function (x) { FORUM_RIFT.push(x); }); }
+            if (Array.isArray(p.employees) && p.employees.length) { EMPLOYEES.length = 0; p.employees.forEach(function (x) { EMPLOYEES.push(x); }); }
+          }
+        } catch (e) {}
+
+        initBadgePresetDropdown();
+        syncModeLabels();
+        updateEconomyUi();
+        renderRosterGrid();
+        renderTrainingArena();
+        renderCsTicket();
+        renderForumPosts();
+        renderShopAndBag();
+        renderCommPreviewList();
+        syncUnreadBadges();
+        startTrainingLoop();
+        startProactiveLoop();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", boot);
+      } else {
+        boot();
+      }
+    })();
+  </script>
+</body>
+</html>
